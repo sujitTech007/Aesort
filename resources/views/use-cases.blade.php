@@ -2,6 +2,10 @@
     $pageTitle = 'Use Cases | Aesort';
     $currentPage = 'use-cases';
 @endphp
+
+
+
+
 @include('include.header')
 <!-- Page Header Start -->
 <div class="page-header parallaxie">
@@ -48,7 +52,7 @@
                         <i class="fa-solid fa-leaf text-success"></i>
 
                         <span class="text-success text-uppercase fw-semibold small">
-                            Where AESORT Creates Value
+                            Where Aesort Creates Value
                         </span>
                     </div>
 
@@ -61,14 +65,14 @@
                 <div class="wow fadeInUp" data-wow-delay="0.25s">
 
                     <p class="mb-3">
-                        AESORT helps commercial facilities understand how energy
+                        Aesort helps commercial facilities understand how energy
                         is being used, identify performance gaps, and prioritize
                         opportunities for improvement.
                     </p>
 
                     <p class="mb-0">
                         From individual facilities to larger operations,
-                        AESORT provides the data, insights, and recommendations
+                        Aesort provides the data, insights, and recommendations
                         needed to support practical energy decisions.
                     </p>
 
@@ -81,7 +85,7 @@
 
                 <div class="rounded-4 overflow-hidden shadow-sm">
                     <img src="{{ asset('assets/images/about-3.jpg') }}" class="img-fluid w-100"
-                        alt="AESORT energy management use cases">
+                        alt="Aesort energy management use cases">
                 </div>
 
             </div>
@@ -116,7 +120,7 @@
                     </h2>
 
                     <p class="mt-3">
-                        AESORT can support different commercial environments
+                        Aesort can support different commercial environments
                         where understanding energy performance and identifying
                         improvement opportunities are important.
                     </p>
@@ -299,7 +303,7 @@
 
                 <div class="rounded-4 overflow-hidden">
                     <img src="{{ asset('assets/images/data-action.webp') }}" class="img-fluid w-100"
-                        alt="AESORT energy performance dashboard">
+                        alt="Aesort energy performance dashboard">
                 </div>
 
             </div>
@@ -325,7 +329,7 @@
 
 
                 <p class="mb-4">
-                    AESORT brings energy information together so teams can
+                    Aesort brings energy information together so teams can
                     move from simply viewing consumption to understanding
                     performance and identifying opportunities.
                 </p>
@@ -589,7 +593,7 @@
                             <!-- CTA Image Start -->
                             <div class="cta-image">
                                 <figure class="image-anime">
-                                    <img src="assets/images/img-05.jpg" alt="AESORT energy solutions">
+                                    <img src="assets/images/img-05.jpg" alt="Aesort energy solutions">
                                 </figure>
                             </div>
                             <!-- CTA Image End -->

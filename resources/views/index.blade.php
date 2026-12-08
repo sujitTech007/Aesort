@@ -22,7 +22,7 @@
 
                     <div class="hero-content-body wow fadeInUp" data-wow-delay="0.5s">
                         <p>
-                            AESORT analyzes available energy data to identify usage patterns,
+                            Aesort analyzes available energy data to identify usage patterns,
                             highlight inefficiencies, and provide actionable insights that help
                             commercial businesses improve energy performance and manage costs.
                         </p>
@@ -49,7 +49,7 @@
                 <div class="about-image">
                     <figure class="reveal image-anime"
                         style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
-                        <img src="assets/images/abouts-thumb.webp" alt="" style="transform: translate(0px, 0px);">
+                        <img src="{{ asset('public/assets/images/abouts-thumb.webp') }}" alt="About Us" style="transform: translate(0px, 0px);">
                     </figure>
 
                 </div>
@@ -277,7 +277,7 @@
                     </h3>
 
                     <h2 class="text-anime">
-                        How AESORT Works
+                        How Aesort Works
                     </h2>
                 </div>
                 <!-- Section Title End -->
@@ -293,7 +293,7 @@
                     <div class="step-header">
                         <div class="step-icon">
                             <figure>
-                                <img src="assets/images/icon-step-1.svg" alt="">
+                                <img src="{{ asset('public/assets/images/icon-step-1.svg') }}" alt="Monitor">
                             </figure>
                             <span class="step-no">01</span>
                         </div>
@@ -314,7 +314,7 @@
                     <div class="step-header">
                         <div class="step-icon">
                             <figure>
-                                <img src="assets/images/icon-step-2.svg" alt="">
+                                <img src="{{ asset('public/assets/images/icon-step-2.svg') }}" alt="Identify">
                             </figure>
                             <span class="step-no">02</span>
                         </div>
@@ -335,7 +335,7 @@
                     <div class="step-header">
                         <div class="step-icon">
                             <figure>
-                                <img src="assets/images/icon-step-3.svg" alt="">
+                                <img src="{{ asset('public/assets/images/icon-step-3.svg') }}" alt="Optimize">
                             </figure>
                             <span class="step-no">03</span>
                         </div>
@@ -356,7 +356,7 @@
                     <div class="step-header">
                         <div class="step-icon">
                             <figure>
-                                <img src="assets/images/whychooseicon3.png" alt="">
+                                <img src="{{ asset('public/assets/images/whychooseicon3.png') }}" alt="Measure">
                             </figure>
                             <span class="step-no">04</span>
                         </div>
@@ -384,7 +384,7 @@
                 <!-- Section Title Start -->
                 <div class="section-title">
                     <h3 class="wow fadeInUp">Our Pricing</h3>
-                    <h2 class="text-anime">AESORT Service Plans</h2>
+                    <h2 class="text-anime">Aesort Service Plans</h2>
                 </div>
                 <!-- Section Title End -->
             </div>
@@ -393,14 +393,14 @@
         <div class="row">
            <div class="col-lg-4"> <!-- Pricing Item Box Start -->
     <div class="pricing-item2 wow fadeInUp" data-wow-delay="0.25s">
-        <div class="package-icon-box"> <img src="assets/images/icon-pricing-1.svg" alt=""> </div>
+        <div class="package-icon-box"> <img src="{{ asset('public/assets/images/icon-pricing-1.svg') }}" alt="Basic"> </div>
         <div class="price-header">
             <h2>Basic</h2>
         </div>
         <div class="price-body">
             <ul>
               <li>Pricing is based on building size, service scope, and applicable requirements.</li>
-<li>Contact AESORT for a tailored commercial pricing proposal.</li>
+<li>Contact Aesort for a tailored commercial pricing proposal.</li>
                 <li>Includes essential energy monitoring, standard dashboard access, and utility monitoring. Custom quote for spaces over 5,000 sq. ft.</li>
             </ul>
         </div> <!-- <div class="price-buy-button"> <a href="{{ route('contact') }}" class="btn-default">Subscribe</a> </div> -->
@@ -409,14 +409,14 @@
 
 <div class="col-lg-4"> <!-- Pricing Item Box Start -->
     <div class="pricing-item2 wow fadeInUp" data-wow-delay="0.5s">
-        <div class="package-icon-box"> <img src="assets/images/icon-pricing-2.svg" alt=""> </div>
+        <div class="package-icon-box"> <img src="{{ asset('public/assets/images/icon-pricing-2.svg') }}" alt="Standard"> </div>
         <div class="price-header">
             <h2>Standard</h2>
         </div>
         <div class="price-body">
             <ul>
                 <li>Pricing is based on building size, service scope, and applicable requirements.</li>
-<li>Contact AESORT for a tailored commercial pricing proposal.</li>
+<li>Contact Aesort for a tailored commercial pricing proposal.</li>
                 <li>Includes enhanced energy analytics, performance insights, and detailed reporting. Custom quote for spaces over 5,000 sq. ft.</li>
             </ul>
         </div> <!-- <div class="price-buy-button"> <a href="{{ route('contact') }}" class="btn-default">Subscribe</a> </div> -->
@@ -427,7 +427,7 @@
     <!-- Pricing Item Box Start -->
     <div class="pricing-item2 wow fadeInUp" data-wow-delay="0.75s">
         <div class="package-icon-box">
-            <img src="assets/images/icon-pricing-3.svg" alt="">
+            <img src="{{ asset('public/assets/images/icon-pricing-3.svg') }}" alt="Premium">
         </div>
 
         <div class="price-header">
@@ -528,7 +528,7 @@
                             <!-- CTA Image Start -->
                             <div class="cta-image">
                                 <figure class="image-anime">
-                                    <img src="assets/images/img-05.jpg" alt="AESORT energy solutions">
+                                    <img src="{{ asset('public/assets/images/img-05.jpg') }}" alt="Contact Us">
                                 </figure>
                             </div>
                             <!-- CTA Image End -->
@@ -588,7 +588,7 @@
                 <div class="step-item step-1 wow fadeInUp" data-wow-delay="0.25s">
                     <div class="step-header">
                         <div class="step-icon">
-                            <figure><img src="assets/images/icon-step-1.svg" alt=""></figure>
+                            <figure><img src="{{ asset('public/assets/images/icon-step-1.svg') }}" alt="Assess"></figure>
                             <span class="step-no">01</span>
                         </div>
                     </div>
@@ -603,7 +603,7 @@
                 <div class="step-item step-2 wow fadeInUp" data-wow-delay="0.5s">
                     <div class="step-header">
                         <div class="step-icon">
-                            <figure><img src="assets/images/icon-step-2.svg" alt=""></figure>
+                            <figure><img src="{{ asset('public/assets/images/icon-step-2.svg') }}" alt="Pilot"></figure>
                             <span class="step-no">02</span>
                         </div>
                     </div>
@@ -618,7 +618,7 @@
                 <div class="step-item step-3 wow fadeInUp" data-wow-delay="0.75s">
                     <div class="step-header">
                         <div class="step-icon">
-                            <figure><img src="assets/images/icon-step-3.svg" alt=""></figure>
+                            <figure><img src="{{ asset('public/assets/images/icon-step-3.svg') }}" alt="Measure"></figure>
                             <span class="step-no">03</span>
                         </div>
                     </div>
@@ -661,12 +661,12 @@
                 <!-- Why Choose Item Start -->
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.25s">
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-1.jpg" alt="">
+                        <img src="{{ asset('public/assets/images/whyus-1.jpg') }}" alt="Actionable Energy Insights">
                     </div>
 
                     <div class="why-choose-content">
                         <div class="why-choose-icon">
-                            <img src="assets/images/realtime-icon.png" alt="">
+                            <img src="{{ asset('public/assets/images/realtime-icon.png') }}" alt="Actionable Energy Insights">
                         </div>
 
                         <h3>Actionable Energy Insights</h3>
@@ -684,12 +684,12 @@
                 <!-- Why Choose Item Start -->
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.5s">
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-left-img.jpg" alt="">
+                        <img src="{{ asset('public/assets/images/whyus-left-img.jpg') }}" alt="Portfolio Visibility">
                     </div>
 
                     <div class="why-choose-content">
                         <div class="why-choose-icon">
-                            <img src="assets/images/tailred-icon.png" alt="">
+                            <img src="{{ asset('public/assets/images/tailred-icon.png') }}" alt="Portfolio Visibility">
                         </div>
 
                         <h3>Portfolio Visibility</h3>
@@ -706,12 +706,12 @@
                 <!-- Why Choose Item Start -->
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.75s">
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-3.jpg" alt="">
+                        <img src="{{ asset('public/assets/images/whyus-3.jpg') }}" alt="Sustainability Focus">
                     </div>
 
                     <div class="why-choose-content">
                         <div class="why-choose-icon">
-                            <img src="assets/images/sustainability-icon.png" alt="">
+                            <img src="{{ asset('public/assets/images/sustainability-icon.png') }}" alt="Sustainability Focus">
                         </div>
 
                         <h3>Sustainability Focus</h3>
@@ -725,12 +725,12 @@
             <div class="col-lg-3 col-md-6">
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="1.0s">
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-left-img.jpg" alt="">
+                        <img src="{{ asset('public/assets/images/whyus-left-img.jpg') }}" alt="Flexible Integration">
                     </div>
 
                     <div class="why-choose-content">
                         <div class="why-choose-icon">
-                            <img src="assets/images/seamless-icon.png" alt="">
+                            <img src="{{ asset('public/assets/images/seamless-icon.png') }}" alt="Flexible Integration">
                         </div>
 
                         <h3>Flexible Integration</h3>
@@ -986,7 +986,7 @@
                                 aria-expanded="true"
                                 aria-controls="collapse1">
                                 <span class="faq-number">01</span>
-                                What does AESORT’s energy management platform do?
+                                What does Aesort energy management platform do?
                             </button>
                         </h2>
 
@@ -996,7 +996,7 @@
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT helps businesses monitor, analyze, and optimize their energy
+                                Aesort helps businesses monitor, analyze, and optimize their energy
                                 consumption using available energy data, advanced analytics, and
                                 actionable insights. The platform helps identify inefficiencies and
                                 opportunities to improve energy performance.
@@ -1016,7 +1016,7 @@
                                 aria-expanded="false"
                                 aria-controls="collapse2">
                                 <span class="faq-number">02</span>
-                                How does AESORT identify energy-saving opportunities?
+                                How does Aesort identify energy-saving opportunities?
                             </button>
                         </h2>
 
@@ -1026,7 +1026,7 @@
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT analyzes available and historical energy data to identify
+                                Aesort analyzes available and historical energy data to identify
                                 consumption patterns, inefficiencies, and unusual usage. The platform
                                 then provides insights and recommendations to help businesses make
                                 informed energy-management decisions.
@@ -1046,7 +1046,7 @@
                                 aria-expanded="false"
                                 aria-controls="collapse3">
                                 <span class="faq-number">03</span>
-                                What utilities can AESORT monitor?
+                                What utilities can Aesort monitor?
                             </button>
                         </h2>
 
@@ -1056,7 +1056,7 @@
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT provides a holistic view of resource consumption, including
+                                Aesort provides a holistic view of resource consumption, including
                                 electricity, gas, and water. This gives businesses greater visibility
                                 into their overall resource usage and efficiency.
                             </div>
@@ -1075,7 +1075,7 @@
                                 aria-expanded="false"
                                 aria-controls="collapse4">
                                 <span class="faq-number">04</span>
-                                Is AESORT suitable for different types of commercial businesses?
+                                Is Aesort suitable for different types of commercial businesses?
                             </button>
                         </h2>
 
@@ -1085,7 +1085,7 @@
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                Yes. AESORT is designed to support a range of commercial sectors,
+                                Yes. Aesort is designed to support a range of commercial sectors,
                                 including hospitality, retail, offices, educational institutions,
                                 recreational facilities, and warehouses. Solutions can be adapted to
                                 the specific requirements of each business.
@@ -1105,7 +1105,7 @@
                                 aria-expanded="false"
                                 aria-controls="collapse5">
                                 <span class="faq-number">05</span>
-                                Can AESORT integrate with existing building systems?
+                                Can Aesort integrate with existing building systems?
                             </button>
                         </h2>
 
@@ -1115,7 +1115,7 @@
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                Yes. AESORT is designed to integrate with existing infrastructure,
+                                Yes. Aesort is designed to integrate with existing infrastructure,
                                 including building management systems, energy management systems,
                                 IoT devices, and other compatible technologies.
                             </div>
@@ -1134,7 +1134,7 @@
                                 aria-expanded="false"
                                 aria-controls="collapse6">
                                 <span class="faq-number">06</span>
-                                What insights can businesses access through AESORT?
+                                What insights can businesses access through Aesort?
                             </button>
                         </h2>
 

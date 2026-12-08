@@ -3,6 +3,8 @@
     $currentPage = 'terms.conditions';
 @endphp
 
+
+
 @include('include.header')
 
 <!-- Page Header Start -->
@@ -454,20 +456,20 @@
             </ul>
             <h4>Service Responsibility</h4>
 
-            <p>AESORT provides recommendations, optimization, and automation services according to the agreed scope. Unless implementation is specifically included, the client is responsible for implementing recommendations. AESORT's responsibility is limited to the services and deliverables defined in the applicable agreement or subscription plan.</p>
+            <p>Aesort provides recommendations, optimization, and automation services according to the agreed scope. Unless implementation is specifically included, the client is responsible for implementing recommendations. Aesort's responsibility is limited to the services and deliverables defined in the applicable agreement or subscription plan.</p>
 
             <h4>Disclaimer</h4>
 
 <ul class="ps-4 small">
     <li class="mb-2">
-        AESORT recommendations and estimates are based on available data and
+        Aesort recommendations and estimates are based on available data and
         measurement assumptions. Customers are responsible for deciding whether
         and how to implement them, including any required operational,
         maintenance, or electrical work.
     </li>
 
     <li class="mb-2">
-        AESORT provides the Services “as-is” without warranties regarding
+        Aesort provides the Services “as-is” without warranties regarding
         accuracy, uninterrupted operation, or suitability for a specific use case.
     </li>
 
@@ -491,7 +493,7 @@
     </li>
 
     <li>
-        Unless stated otherwise in a separate written agreement, AESORT does not
+        Unless stated otherwise in a separate written agreement, Aesort does not
         represent that estimated or projected savings have been independently
         verified or certified.
     </li>

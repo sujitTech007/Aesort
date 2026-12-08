@@ -176,7 +176,7 @@
                             <div class="row justify-content-between px-3">
                                 <div class="col-md-6 d-flex justify-content-start align-items-center py-1">
                                     <h5>Discom:</h5>
-                                    <p>Chandigarh Electricity dipartiment</p>
+                                    <p>Chandigarh Electricity Department</p>
                                 </div>
                                 <div class="col-md-6 d-flex justify-content-start align-items-center py-1">
                                     <h5>Application No:</h5>

@@ -2,6 +2,8 @@
     $pageTitle = 'Trust & Methodology | Aesort';
     $currentPage = 'trust-and-methodology';
 @endphp
+
+
 @include('include.header')
 
 
@@ -65,7 +67,7 @@
                 <div class="wow fadeInUp" data-wow-delay="0.25s">
 
                     <p class="mb-3">
-                        AESORT helps commercial businesses move beyond simply
+                        Aesort helps commercial businesses move beyond simply
                         viewing energy consumption. We bring data, context,
                         analytics, and practical recommendations together to
                         identify where meaningful opportunities may exist.
@@ -100,7 +102,7 @@
                 <div class="section-title">
 
                     <h3 class="wow fadeInUp">
-                        The AESORT Value Logic
+                        The Aesort Value Logic
                     </h3>
 
                     <h2 class="text-anime">
@@ -294,7 +296,7 @@
                     </h2>
 
                     <p class="mb-0">
-                        AESORT is designed to help teams understand what the data
+                        Aesort is designed to help teams understand what the data
                         is showing, why performance may vary, and where action
                         may be worth investigating.
                     </p>
@@ -453,7 +455,7 @@
                     </h2>
 
                     <p class="mb-5 mt-2">
-                        AESORT can begin by assessing available energy information
+                        Aesort can begin by assessing available energy information
                         to identify potential opportunities. Where appropriate,
                         a controlled Proof of Concept can then be used to evaluate
                         the solution against defined objectives and success measures.

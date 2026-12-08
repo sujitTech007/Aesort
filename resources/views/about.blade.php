@@ -1,7 +1,9 @@
+
 @php
-    $pageTitle = $pageTitle ?? 'About-Us – Aesort';
-    $currentPage = $currentPage ?? 'about';
+    $pageTitle = 'About Aesort | Smart Energy Solutions';
+    $currentPage = 'about';
 @endphp
+
 @include('include.header')
 
 <!-- Page Header Start -->
@@ -175,7 +177,7 @@
                         </div>
 
                         <h3> Flexible Integration</h3>
-                        <p>  Connect AESORT with supported building and energy systems
+                        <p>  Connect Aesort with supported building and energy systems
     through available integration options and APIs.</p>
                     </div>
                 </div>
@@ -353,7 +355,7 @@
                 <!-- Section Title Start -->
                 <div class="section-title">
                     <h3 class="wow fadeInUp">Our Team</h3>
-                    <h2 class="text-anime">Meet the AESORT Leadership Team</h2>
+                    <h2 class="text-anime">Meet the Aesort Leadership Team</h2>
                 </div>
                 <!-- Section Title End -->
             </div>
@@ -368,7 +370,7 @@
                         <p>Co-Founder & CEO</p>                       
                     </div>
                     <div class="testimonial-body">
-                        <p>Ayodele provides leadership and strategic direction for AESORT, supporting the company's business development and growth of its smart energy management platform.</p>
+                        <p>Ayodele provides leadership and strategic direction for Aesort, supporting the company's business development and growth of its smart energy management platform.</p>
                     </div>
                 </div>
                 <!-- Team Item End -->
@@ -410,7 +412,7 @@
                         <p>Co-Founder & Chief Analytics Officer</p>                      
                     </div>
                     <div class="testimonial-body">
-                <p>Ekhorutomwen brings experience in engineering, research and development, data analysis, and performance optimization, supporting AESORT's analytics and technology development.</p>
+                <p>Ekhorutomwen brings experience in engineering, research and development, data analysis, and performance optimization, supporting Aesort's analytics and technology development.</p>
             </div>
                 </div>
                 <!-- Team Item End -->
@@ -499,7 +501,7 @@
                                     </div>
 
                                     <div class="testimonial-body">
-                                        <p>AESORT’s energy monitoring system helped us identify where we were wasting power across multiple stores. Within a few months, we started seeing noticeable savings in our electricity bills.</p>
+                                        <p>Aesort energy monitoring system helped us identify where we were wasting power across multiple stores. Within a few months, we started seeing noticeable savings in our electricity bills.</p>
                                     </div>
                                 </div>
                             </div>
@@ -520,7 +522,7 @@
                                     </div>
 
                                     <div class="testimonial-body">
-                                        <p>The real-time dashboard makes it very easy to track energy usage across our property. AESORT has helped us improve efficiency without disrupting our daily operations.</p>
+                                        <p>The real-time dashboard makes it very easy to track energy usage across our property. Aesort has helped us improve efficiency without disrupting our daily operations.</p>
                                     </div>
                                 </div>
                             </div>
@@ -541,7 +543,7 @@
                                     </div>
 
                                     <div class="testimonial-body">
-                                        <p>Before using AESORT, we had very little visibility into our energy consumption. The platform’s insights helped us optimize equipment usage and reduce unnecessary costs.</p>
+                                        <p>Before using Aesort, we had very little visibility into our energy consumption. The platform’s insights helped us optimize equipment usage and reduce unnecessary costs.</p>
                                     </div>
                                 </div>
                             </div>
@@ -562,7 +564,7 @@
                                     </div>
 
                                     <div class="testimonial-body">
-                                        <p>AESORT provides a simple and practical way to monitor energy use in our commercial building. The analytics and recommendations have helped us improve sustainability and reduce operational expenses</p>
+                                        <p>Aesort provides a simple and practical way to monitor energy use in our commercial building. The analytics and recommendations have helped us improve sustainability and reduce operational expenses</p>
                                     </div>
                                 </div>
                             </div>

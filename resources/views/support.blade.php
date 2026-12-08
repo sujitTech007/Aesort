@@ -3,6 +3,7 @@ $pageTitle = $pageTitle ?? 'Support – Aesort';
 $currentPage = $currentPage ?? 'support';
 @endphp
 
+
 @include('include.header')
 
 <div class="page-header parallaxie">

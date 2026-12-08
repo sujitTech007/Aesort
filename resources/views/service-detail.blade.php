@@ -1,9 +1,6 @@
 @php
-
-$pageTitle = $pageTitle ?? 'Service-Detail – Aesort';
-
-$currentPage = $currentPage ?? 'services';
-
+    $pageTitle = '{{ $service->title }}';
+    $currentPage = 'services';
 @endphp
 
 @include('include.header')
@@ -83,7 +80,7 @@ $currentPage = $currentPage ?? 'services';
 						</h2>
 
 						<p class="mb-0">
-							AESORT helps commercial and institutional building teams understand energy performance, identify opportunities for improvement, and make data-informed decisions through connected energy insights and analytics.
+							Aesort helps commercial and institutional building teams understand energy performance, identify opportunities for improvement, and make data-informed decisions through connected energy insights and analytics.
 						</p>
 
 					</div>
@@ -132,7 +129,7 @@ $currentPage = $currentPage ?? 'services';
 						</span>
 
 						<span class="text-success fw-semibold">
-							Benefits of AESORT
+							Benefits of Aesort
 						</span>
 
 					</div>
@@ -375,7 +372,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="true"
                                 aria-controls="collapse1">
                                 <span class="faq-number">01</span>
-                                What does AESORT’s energy management platform do?
+                                What does Aesort’s energy management platform do?
                             </button>
                         </h2>
 
@@ -385,7 +382,7 @@ $currentPage = $currentPage ?? 'services';
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT helps businesses monitor, analyze, and optimize their energy
+                                Aesort helps businesses monitor, analyze, and optimize their energy
                                 consumption using available energy data, advanced analytics, and
                                 actionable insights. The platform helps identify inefficiencies and
                                 opportunities to improve energy performance.
@@ -405,7 +402,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="false"
                                 aria-controls="collapse2">
                                 <span class="faq-number">02</span>
-                                How does AESORT identify energy-saving opportunities?
+                                How does Aesort identify energy-saving opportunities?
                             </button>
                         </h2>
 
@@ -415,7 +412,7 @@ $currentPage = $currentPage ?? 'services';
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT analyzes available and historical energy data to identify
+                                Aesort analyzes available and historical energy data to identify
                                 consumption patterns, inefficiencies, and unusual usage. The platform
                                 then provides insights and recommendations to help businesses make
                                 informed energy-management decisions.
@@ -435,7 +432,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="false"
                                 aria-controls="collapse3">
                                 <span class="faq-number">03</span>
-                                What utilities can AESORT monitor?
+                                What utilities can Aesort monitor?
                             </button>
                         </h2>
 
@@ -445,7 +442,7 @@ $currentPage = $currentPage ?? 'services';
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                AESORT provides a holistic view of resource consumption, including
+                                Aesort provides a holistic view of resource consumption, including
                                 electricity, gas, and water. This gives businesses greater visibility
                                 into their overall resource usage and efficiency.
                             </div>
@@ -464,7 +461,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="false"
                                 aria-controls="collapse4">
                                 <span class="faq-number">04</span>
-                                Is AESORT suitable for different types of commercial businesses?
+                                Is Aesort suitable for different types of commercial businesses?
                             </button>
                         </h2>
 
@@ -474,7 +471,7 @@ $currentPage = $currentPage ?? 'services';
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                Yes. AESORT is designed to support a range of commercial sectors,
+                                Yes. Aesort is designed to support a range of commercial sectors,
                                 including hospitality, retail, offices, educational institutions,
                                 recreational facilities, and warehouses. Solutions can be adapted to
                                 the specific requirements of each business.
@@ -494,7 +491,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="false"
                                 aria-controls="collapse5">
                                 <span class="faq-number">05</span>
-                                Can AESORT integrate with existing building systems?
+                                Can Aesort integrate with existing building systems?
                             </button>
                         </h2>
 
@@ -504,7 +501,7 @@ $currentPage = $currentPage ?? 'services';
                             data-bs-parent="#faq_accordion">
 
                             <div class="accordion-body">
-                                Yes. AESORT is designed to integrate with existing infrastructure,
+                                Yes. Aesort is designed to integrate with existing infrastructure,
                                 including building management systems, energy management systems,
                                 IoT devices, and other compatible technologies.
                             </div>
@@ -523,7 +520,7 @@ $currentPage = $currentPage ?? 'services';
                                 aria-expanded="false"
                                 aria-controls="collapse6">
                                 <span class="faq-number">06</span>
-                                What insights can businesses access through AESORT?
+                                What insights can businesses access through Aesort?
                             </button>
                         </h2>
 
