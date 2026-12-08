@@ -127,6 +127,24 @@
 
                                     </div>
 
+                                    <!-- Company / Organization -->
+                                    <div class="form-group col-md-12 mb-4">
+
+                                        <input
+                                            type="text"
+                                            name="company_name"
+                                            class="form-control bg-white border-0 @error('company_name') is-invalid @enderror"
+                                            id="company_name"
+                                            placeholder="Company / Organization Name"
+                                            value="{{ old('company_name') }}"
+                                            required>
+
+                                        @error('company_name')
+                                        <small class="text-danger fs-12">{{ $message }}</small>
+                                        @enderror
+
+                                    </div>
+
                                     <!-- Phone with Country Code -->
                                     <div class="form-group col-md-12 mb-4">
 
@@ -182,6 +200,7 @@
                                             class="form-control bg-white border-0 @error('password') is-invalid @enderror"
                                             id="password"
                                             placeholder="Password"
+                                            minlength="8"
                                             required>
 
                                         <span toggle="#password"
@@ -202,12 +221,37 @@
                                             class="form-control bg-white border-0"
                                             id="confirmPassword"
                                             placeholder="Confirm Password"
+                                            minlength="8"
                                             required>
 
                                         <span toggle="#confirmPassword"
                                             class="fa fa-eye toggle-password" style="cursor: pointer;position: absolute;right: 25px;top: 17px;font-size: 14px;"></span>
 
                                     </div>
+
+                                    <!-- Terms and Privacy Consent -->
+                                    <div class="col-md-12 mb-4">
+                                        <div class="form-check">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                name="terms"
+                                                id="signupTerms"
+                                                value="1"
+                                                @checked(old('terms'))
+                                                required>
+                                            <label class="form-check-label" for="signupTerms">
+                                                I agree to the
+                                                <a href="{{ route('terms.conditions') }}" target="_blank">Terms &amp; Conditions</a>
+                                                and
+                                                <a href="{{ route('privacy.policy') }}" target="_blank">Privacy Policy</a>.
+                                            </label>
+                                        </div>
+                                        @error('terms')
+                                        <small class="text-danger fs-12">{{ $message }}</small>
+                                        @enderror
+                                    </div>
+
                                     <!-- Signup Button -->
                                     <div class="col-md-12 text-center mb-3">
 

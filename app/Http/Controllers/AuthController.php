@@ -58,13 +58,17 @@ class AuthController extends Controller
 
             'email' => 'required|email|unique:users,email',
 
+            'company_name' => 'required|string|max:255',
+
             'phone_code' => ['required', 'string', 'regex:/^\+[1-9][0-9]{0,2}$/'],
             'phone' => ['required', 'string', 'regex:/^[1-9][0-9]{9,11}$/', 'unique:users,phone'],
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
+            'terms' => 'accepted',
 
         ], [
             'phone.regex' => 'Phone number must contain 10 to 12 digits and cannot start with 0.',
             'phone_code.regex' => 'Please select a valid country code.',
+            'terms.accepted' => 'You must accept the Terms & Conditions and Privacy Policy.',
         ]);
 
 
@@ -83,6 +87,8 @@ class AuthController extends Controller
             'name' => $request->name,
 
             'email' => $request->email,
+
+            'company_name' => $request->company_name,
 
             'phone' => $request->phone,
 
