@@ -32,7 +32,7 @@
 
 								<h3>Support & Email</h3>
 
-								<p><a href="mailto:info@aesort.ca">info@aesort.ca</a></p>
+								<p><a href="mailto:info@aesort.ca" class="text-decoration-none text-white">info@aesort.ca</a></p>
 
 							</div>
 

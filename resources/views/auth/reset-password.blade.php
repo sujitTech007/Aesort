@@ -1,7 +1,10 @@
 @php
-    $pageTitle = $pageTitle ?? 'Reset-password – Aesort';
-    $currentPage = $currentPage ?? 'reset-password';
+    $pageTitle = 'Reset Password | Aesort';
+    $currentPage = 'reset-password';
 @endphp
+
+
+
 @include('include.header')
 <div class="why-chooseus-layout2">
     <div class="container-fluid">

@@ -1,7 +1,9 @@
+
 @php
-    $pageTitle = $pageTitle ?? 'Service – Aesort';
-    $currentPage = $currentPage ?? 'services';
+    $pageTitle = 'Services | Aesort';
+    $currentPage = 'services';
 @endphp
+
 
 @include('include.header')
 <!-- Page Header Start -->
@@ -147,7 +149,7 @@
                             <!-- CTA Image Start -->
                             <div class="cta-image">
                                 <figure class="image-anime">
-                                    <img src="assets/images/img-05.jpg" alt="AESORT energy solutions">
+                                    <img src="assets/images/img-05.jpg" alt="Aesort energy solutions">
                                 </figure>
                             </div>
                             <!-- CTA Image End -->
@@ -186,7 +188,7 @@
 
         <div class="col-lg-7">
             <p class="mb-0 text-muted">
-                AESORT provides recommendations, optimization, and automation services
+                Aesort provides recommendations, optimization, and automation services
                 according to the agreed scope. Implementation and ongoing maintenance
                 are provided only when included in the applicable service or
                 subscription plan.
@@ -221,7 +223,7 @@
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.25s">
 
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-1.jpg" alt="AESORT benefits for owners and operators">
+                        <img src="assets/images/whyus-1.jpg" alt="Aesort benefits for owners and operators">
                     </div>
 
                     <div class="why-choose-content">
@@ -246,7 +248,7 @@
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.5s">
 
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-left-img.jpg" alt="AESORT benefits for property managers">
+                        <img src="assets/images/whyus-left-img.jpg" alt="Aesort benefits for property managers">
                     </div>
 
                     <div class="why-choose-content">
@@ -271,7 +273,7 @@
                 <div class="why-choose-item wow fadeInUp" data-wow-delay="0.75s">
 
                     <div class="why-choose-image">
-                        <img src="assets/images/whyus-3.jpg" alt="AESORT benefits for facility managers">
+                        <img src="assets/images/whyus-3.jpg" alt="Aesort benefits for facility managers">
                     </div>
 
                     <div class="why-choose-content">
@@ -297,7 +299,7 @@
 
                     <div class="why-choose-image">
                         <img src="assets/images/whyus-left-img.jpg"
-                            alt="AESORT benefits for sustainability and finance teams">
+                            alt="Aesort benefits for sustainability and finance teams">
                     </div>
 
                     <div class="why-choose-content">

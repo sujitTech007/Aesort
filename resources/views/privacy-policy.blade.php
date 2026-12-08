@@ -258,7 +258,7 @@
 
 <ul class="ps-4 small">
     <li class="mb-2">
-        AESORT may use third-party service providers and cloud infrastructure
+        Aesort may use third-party service providers and cloud infrastructure
         located in Canada, the United States, or other jurisdictions. Personal
         information may therefore be transferred, stored, or accessed outside
         the jurisdiction where it was collected.
@@ -267,17 +267,17 @@
     <li class="mb-2">
         These providers may support cloud hosting, payment processing, analytics,
         communications, platform infrastructure, and other services required to
-        operate and support the AESORT platform.
+        operate and support the Aesort platform.
     </li>
 
     <li class="mb-2">
-        AESORT takes reasonable measures to protect personal information during
+        Aesort takes reasonable measures to protect personal information during
         cross-border processing and requires applicable service providers to
         follow contractual, confidentiality, and privacy obligations.
     </li>
 
     <li>
-        Where required by applicable law, AESORT will use appropriate safeguards
+        Where required by applicable law, Aesort will use appropriate safeguards
         for the transfer, storage, and processing of personal information
         across jurisdictions.
     </li>
@@ -286,7 +286,7 @@
             <h4>Changes to this Privacy Policy</h4>
 
             <p>
-                Updates will be posted on aesort.ca with the revised effective date.
+                Updates will be posted on <a href="http://"></a>esort.ca with the revised effective date.
                 Where required, aesort.ca will provide additional notice or obtain consent
                 for material changes in accordance with applicable requirements.
             </p>

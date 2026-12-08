@@ -1,10 +1,8 @@
 @php
-
-$pageTitle = $pageTitle ?? 'Login – Aesort';
-
-$currentPage = $currentPage ?? 'login';
-
+    $pageTitle = 'Login | Aesort';
+    $currentPage = 'login';
 @endphp
+
 
 @include('include.header')
 

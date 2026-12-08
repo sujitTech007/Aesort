@@ -1,9 +1,7 @@
+
 @php
-
-$pageTitle = $pageTitle ?? 'OTP Verification – Aesort';
-
-$currentPage = $currentPage ?? 'login';
-
+    $pageTitle = 'OTP Verification | Aesort';
+    $currentPage = 'login';
 @endphp
 
 

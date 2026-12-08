@@ -177,7 +177,7 @@
 
                     <a class="navbar-brand" href="{{ route('home') }}">
 
-                        <img src="{{ asset('assets/images/logo1.png') }}" alt="Logo">
+                        <img src="{{ asset('public/assets/images/logo1.png') }}" alt="Logo">
 
                     </a>
 
@@ -220,7 +220,7 @@
 
                                 <a class="nav-link {{ ($currentPage ?? '') == 'how-it-work' ? 'active' : '' }}"
 
-                                    href="{{ route('how.it.work') }}">How it Work</a>
+                                    href="{{ route('how.it.work') }}">How It Works</a>
 
                             </li>
                             

@@ -76,7 +76,7 @@
                     aria-expanded="true"
                     aria-controls="collapse1">
                     <span class="faq-number">01</span>
-                    What does AESORT do?
+                    What does Aesort do?
                 </button>
             </h2>
 
@@ -86,7 +86,7 @@
                 data-bs-parent="#faq_accordion">
 
                 <div class="accordion-body">
-                    AESORT helps commercial businesses understand energy usage,
+                    Aesort helps commercial businesses understand energy usage,
                     identify inefficiencies, and make informed decisions to improve
                     energy efficiency, manage costs, and support sustainability.
                 </div>
@@ -105,7 +105,7 @@
                     aria-expanded="false"
                     aria-controls="collapse2">
                     <span class="faq-number">02</span>
-                    What is involved in getting started with AESORT?
+                    What is involved in getting started with Aesort?
                 </button>
             </h2>
 
@@ -117,7 +117,7 @@
                 <div class="accordion-body">
                     The process begins by understanding your facility, energy usage,
                     existing systems, and energy-management goals. Based on these
-                    requirements, AESORT can determine an appropriate approach for
+                    requirements, Aesort can determine an appropriate approach for
                     monitoring, analysis, and optimization.
                 </div>
             </div>
@@ -135,7 +135,7 @@
                     aria-expanded="false"
                     aria-controls="collapse3">
                     <span class="faq-number">03</span>
-                    Does AESORT require new hardware?
+                    Does Aesort require new hardware?
                 </button>
             </h2>
 
@@ -146,7 +146,7 @@
 
                 <div class="accordion-body">
                     Hardware requirements depend on the facility and the energy data
-                    already available. AESORT can work with compatible existing systems
+                    already available. Aesort can work with compatible existing systems
                     and, where required, additional monitoring technologies.
                 </div>
             </div>
@@ -164,7 +164,7 @@
                     aria-expanded="false"
                     aria-controls="collapse4">
                     <span class="faq-number">04</span>
-                    What payment options are available for AESORT services?
+                    What payment options are available for Aesort services?
                 </button>
             </h2>
 
@@ -174,9 +174,9 @@
                 data-bs-parent="#faq_accordion">
 
                 <div class="accordion-body">
-                    Payment arrangements depend on the AESORT service or solution
+                    Payment arrangements depend on the Aesort service or solution
                     selected. Commercial clients can discuss applicable pricing,
-                    invoicing, and payment terms with the AESORT team before
+                    invoicing, and payment terms with the Aesort team before
                     proceeding.
                 </div>
             </div>
@@ -194,7 +194,7 @@
                     aria-expanded="false"
                     aria-controls="collapse5">
                     <span class="faq-number">05</span>
-                    Does AESORT support businesses outside Canada?
+                    Does Aesort support businesses outside Canada?
                 </button>
             </h2>
 
@@ -204,10 +204,10 @@
                 data-bs-parent="#faq_accordion">
 
                 <div class="accordion-body">
-                    AESORT is designed for commercial energy-management requirements
+                    Aesort is designed for commercial energy-management requirements
                     and can assess opportunities based on the facility, available
                     energy data, existing infrastructure, and applicable requirements.
-                    Contact the AESORT team to discuss availability for your location.
+                    Contact the Aesort team to discuss availability for your location.
                 </div>
             </div>
         </div>
@@ -224,7 +224,7 @@
                     aria-expanded="false"
                     aria-controls="collapse6">
                     <span class="faq-number">06</span>
-                    Can an AESORT service or project be modified or cancelled?
+                    Can an Aesort service or project be modified or cancelled?
                 </button>
             </h2>
 
@@ -235,7 +235,7 @@
 
                 <div class="accordion-body">
                     Changes or cancellations depend on the service, project stage,
-                    and applicable agreement. Clients should contact the AESORT team
+                    and applicable agreement. Clients should contact the Aesort team
                     as early as possible to discuss any requested changes or
                     cancellation.
                 </div>
@@ -254,7 +254,7 @@
                     aria-expanded="false"
                     aria-controls="collapse7">
                     <span class="faq-number">07</span>
-                    Can AESORT use our existing energy records?
+                    Can Aesort use our existing energy records?
                 </button>
             </h2>
 
@@ -283,7 +283,7 @@
                     aria-expanded="false"
                     aria-controls="collapse8">
                     <span class="faq-number">08</span>
-                    What kind of reporting and insights does AESORT provide?
+                    What kind of reporting and insights does Aesort provide?
                 </button>
             </h2>
 
@@ -293,7 +293,7 @@
                 data-bs-parent="#faq_accordion">
 
                 <div class="accordion-body">
-                    AESORT provides energy performance information, consumption
+                    Aesort provides energy performance information, consumption
                     analysis, reporting, and data-driven insights that can help
                     businesses track performance, identify inefficiencies, and support
                     practical energy-efficiency decisions.

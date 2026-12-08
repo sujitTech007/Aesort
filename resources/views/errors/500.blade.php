@@ -6,10 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>500 - Server Error | Aesort</title>
-
-    <!-- Bootstrap 5.3.3 -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>500 - Internal Server Error | Smart Energy Solutions</title>
+     <link href="{{ asset('public/assets/css/bootstrap.min.css') }}" rel="stylesheet" media="screen">
 </head>
 
 <body>
