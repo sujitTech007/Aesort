@@ -22,7 +22,7 @@ $currentPage = $currentPage ?? 'login';
 
                         <!-- Logo -->
                         <div class="d-flex align-items-center gap-2 mb-5">
-                            <img src="https://aesort.ca/UAT/public/assets/images/logo1.png" alt="Aesort Logo" class="img-fluid" style="width: 130px;filter: brightness(30);">
+                            <img src="{{ asset('assets/images/logo1.png') }}" alt="Aesort Logo" class="img-fluid" style="width: 130px;filter: brightness(30);">
 
                         </div>
 
@@ -158,7 +158,7 @@ $currentPage = $currentPage ?? 'login';
 
                                     <div class="form-group col-md-12 mb-4" style="position: relative;">
 
-                                        <input type="password" name="password" class="form-control border-0 bg-white" id="password" placeholder="Password" required>
+                                        <input type="password" name="password" class="form-control border-0 bg-white" id="password" placeholder="Password" autocomplete="current-password" required>
 
                                         <span toggle="#password" class="fa fa-eye field-icon toggle-password"
 
@@ -182,7 +182,7 @@ $currentPage = $currentPage ?? 'login';
 
                                         <div class="form-check">
 
-                                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                                            <input class="form-check-input" type="checkbox" id="rememberMe" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
 
                                             <label class="form-check-label fs-14" for="rememberMe">Remember Me</label>
 

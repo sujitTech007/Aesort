@@ -144,42 +144,40 @@ class AuthController extends Controller
 
             ->first();
 
-
+        $loginError = 'The phone number or password is incorrect.';
 
 
 
         if (!$user) {
 
-            return back()->withErrors(['phone' => 'User not found with this phone and country code']);
+            return back()->withErrors(['password' => $loginError]);
         }
 
 
 
         if ($user->status == 0) {
 
-            return back()->withErrors([
-
-                'phone' => 'Your account is not active. Please contact the administrator.'
-
-            ]);
+            return back()->withErrors(['password' => $loginError]);
         }
 
 
 
         if (!Hash::check($data['password'], $user->password)) {
 
-            return back()->withErrors(['password' => 'Incorrect password']);
+            return back()->withErrors(['password' => $loginError]);
         }
 
         Auth::logout();
 
-        $request->session()->forget(['phone_for_otp', 'phone_code']);
+        $request->session()->forget(['phone_for_otp', 'phone_code', 'remember_for_otp']);
         $request->session()->forget('otp_verified');
         $request->session()->put([
 
             'phone_for_otp' => $user->phone,
 
-            'phone_code' => $user->country_code
+            'phone_code' => $user->country_code,
+
+            'remember_for_otp' => $request->boolean('remember'),
 
         ]);
 
@@ -326,9 +324,10 @@ class AuthController extends Controller
 	        }
 	        
 	        
-	        Auth::login($user);
+	        $remember = (bool) $request->session()->get('remember_for_otp', false);
+	        Auth::login($user, $remember);
 
-	        $request->session()->forget(['phone_for_otp', 'phone_code']);
+	        $request->session()->forget(['phone_for_otp', 'phone_code', 'remember_for_otp']);
 	        $request->session()->put('otp_verified', true);
 	
 	        return redirect()->route('client.dashboard')->with('success', 'Logged in successfully');
@@ -418,9 +417,10 @@ class AuthController extends Controller
 
 
 
-        Auth::login($user);
+        $remember = (bool) $request->session()->get('remember_for_otp', false);
+        Auth::login($user, $remember);
 
-        $request->session()->forget(['phone_for_otp', 'phone_code']);
+        $request->session()->forget(['phone_for_otp', 'phone_code', 'remember_for_otp']);
         $request->session()->put('otp_verified', true);
 
         return redirect()->route('client.dashboard')->with('success', 'Logged in successfully');

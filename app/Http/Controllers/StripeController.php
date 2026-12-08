@@ -42,7 +42,7 @@ class StripeController extends Controller
         );
 
         Stripe::setApiKey(config('services.stripe.secret'));
-        $currency = strtolower($plan->currency_code ?: 'USD');
+        $currency = strtolower($plan->currency_code ?: 'CAD');
         $amountInMinorUnits = (int) round((float) $plan->amount * 100);
 
         $checkout = StripeSession::create([
@@ -121,7 +121,7 @@ class StripeController extends Controller
             'plan_id' => $plan->id,
             'site_id' => $site->id,
             'amount' => round((float) ($checkout->amount_total ?? 0) / 100, 2),
-            'currency_code' => strtoupper($checkout->currency ?: ($plan->currency_code ?: 'USD')),
+            'currency_code' => strtoupper($checkout->currency ?: ($plan->currency_code ?: 'CAD')),
             'status' => 'succeeded',
             'start_date' => $subscription->exists ? $subscription->start_date ?? now() : now(),
             'end_date' => $periodEnd,

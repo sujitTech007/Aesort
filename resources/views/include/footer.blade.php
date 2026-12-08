@@ -307,14 +307,14 @@
 	</footer>
 	
 	
-    <div class="wrapper">
+    <div class="wrapper" id="cookieConsent" hidden>
   <header>
     <i class="bx bx-cookie"></i>
     <h2>Cookies Consent</h2>
   </header>
 
   <div class="data">
-    <p>This website uses cookies to help you have a superior and more relevant browsing experience on the website. <a href="{{ route('cookies.policy') }}"> Read more...</a></p>
+    <p>This website uses cookies to help you have a superior and more relevant browsing experience on the website. <a href="{{ route('cookies.policy') }}"> Read more.</a></p>
   </div>
 
   <div class="buttons">
@@ -326,28 +326,37 @@
     
     
 <script>
-const cookieBox = document.querySelector(".wrapper"),
-      buttons = document.querySelectorAll(".button");
+(function () {
+    var cookieBox = document.getElementById('cookieConsent');
+    var acceptButton = document.getElementById('acceptBtn');
+    var declineButton = document.getElementById('declineBtn');
 
-// Function to check and show cookie consent
-const executeCodes = () => {
-  // If cookie already exists, don't show the popup
-  if (document.cookie.includes("cookieBy")) return;
+    if (!cookieBox || !acceptButton || !declineButton) return;
 
-  cookieBox.classList.add("show"); 
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      cookieBox.classList.remove("show");
-
-      // Set a cookie for 30 days for both accept and decline
-      document.cookie = "cookieBy=seen; max-age=" + 60 * 60 * 24 * 30;
+    var hasConsent = document.cookie.split(';').some(function (cookie) {
+        return cookie.trim().indexOf('cookieBy=') === 0;
     });
-  });
-};
 
-// Run on page load
-window.addEventListener("load", executeCodes);
+    if (hasConsent) return;
+
+    cookieBox.hidden = false;
+    cookieBox.classList.add('show');
+
+    function saveChoice(choice) {
+        var secure = window.location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = 'cookieBy=' + choice + '; Max-Age=' + (60 * 60 * 24 * 30) +
+            '; Path=/; SameSite=Lax' + secure;
+        cookieBox.classList.remove('show');
+        cookieBox.hidden = true;
+    }
+
+    acceptButton.addEventListener('click', function () {
+        saveChoice('accepted');
+    });
+    declineButton.addEventListener('click', function () {
+        saveChoice('declined');
+    });
+})();
 </script>
 
 
@@ -396,7 +405,8 @@ window.addEventListener("load", executeCodes);
 
 	<!-- MagicCursor js file -->
 
-	{{-- <script src="{{ asset('assets/js/gsap.min.js') }}"></script> --}}
+	<script src="{{ asset('assets/js/gsap.min.js') }}"></script>
+	<script src="{{ asset('assets/js/ScrollTrigger.min.js') }}"></script>
 
 	<script src="{{ asset('assets/js/magiccursor.js') }}"></script>
 
@@ -404,7 +414,6 @@ window.addEventListener("load", executeCodes);
 
 	<script src="{{ asset('assets/js/splitType.js') }}"></script>
 
-	    {{-- <script src="{{ asset('assets/js/ScrollTrigger.min.js') }}"></script> --}}
 
 	<!-- YTPlayer js file -->
 
@@ -418,7 +427,6 @@ window.addEventListener("load", executeCodes);
 
 	<script src="{{ asset('assets/js/function.js') }}"></script>
 
-	<script src="{{ asset('assets/js/theme-panel.js') }}"></script>
 	@if(Route::is('login') || Route::is('signup') || Route::is('password.request'))
 		<script src="{{ asset('assets/js/bootstrap-select.min.js') }}"></script>
 		<script>

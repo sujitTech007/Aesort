@@ -39,7 +39,7 @@ class AdminSiteController extends Controller
     public function index(Request $request)
     {
         // Start query for Sites
-        $query = Site::query();
+        $query = Site::with('user');
     
         // Apply search if 'keyword' is present
         if ($request->filled('keyword')) {

@@ -63,12 +63,12 @@
 
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">New Password</label>
-                                <input type="password" name="new_password" class="form-control" autocomplete="new-password" required>
+                                <input type="password" name="new_password" class="form-control" autocomplete="new-password" minlength="8" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">Confirm New Password</label>
-                                <input type="password" name="new_password_confirmation" class="form-control" autocomplete="new-password" required>
+                                <input type="password" name="new_password_confirmation" class="form-control" autocomplete="new-password" minlength="8" required>
                             </div>
 
                             <div class="text-end">

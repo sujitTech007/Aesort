@@ -5,6 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Device;
 use App\Models\DeviceReading;
+use App\Models\AdminAuditLog;
+use App\Models\Notification;
 use App\Models\Site;
 use App\Models\Subscription;
 use App\Models\User;
@@ -22,13 +24,17 @@ class PagesController extends Controller
    public function subscriptionPurchase(Request $request)
 {
     // Start query with relationships
-    $query = Subscription::with(['site', 'plan', 'user']);
+    $query = Subscription::with(['site.user', 'plan', 'user']);
 
     // Apply search if 'keyword' is present
     if ($request->filled('keyword')) {
         $keyword = $request->keyword;
         $query->where(function ($q) use ($keyword) {
             $q->whereHas('user', function ($q2) use ($keyword) {
+                $q2->where('name', 'like', "%{$keyword}%")
+                   ->orWhere('email', 'like', "%{$keyword}%");
+            })
+            ->orWhereHas('site.user', function ($q2) use ($keyword) {
                 $q2->where('name', 'like', "%{$keyword}%")
                    ->orWhere('email', 'like', "%{$keyword}%");
             })
@@ -144,7 +150,11 @@ class PagesController extends Controller
 
     public function notifications()
     {
-        return view('admin.notifications');
+        $notifications = Notification::with('user')
+            ->orderByDesc('created_at')
+            ->paginate(15);
+
+        return view('admin.notifications', compact('notifications'));
     }
 
     public function billing(Request $request)
@@ -161,6 +171,34 @@ class PagesController extends Controller
         $unmappedRoleCount = User::whereNotIn('role', [1, 2])->count();
 
         return view('admin.user-directory', compact('users', 'totalUsers', 'customerCount', 'technicianCount', 'unmappedRoleCount'));
+    }
+
+    public function updateUserStatus(Request $request, User $user)
+    {
+        $data = $request->validate([
+            'status' => 'required|in:0,1',
+        ]);
+        $status = (int) $data['status'];
+        $before = ['status' => (int) $user->status];
+
+        if ($before['status'] === $status) {
+            return back()->with('success', 'User status is unchanged.');
+        }
+
+        $user->status = $status;
+        $user->save();
+
+        AdminAuditLog::create([
+            'admin_id' => Auth::guard('admin')->id(),
+            'entity_type' => 'user',
+            'entity_id' => $user->id,
+            'event' => $status === 1 ? 'approved' : 'deactivated',
+            'reason' => $status === 1 ? 'User account approved or activated.' : 'User account deactivated.',
+            'before_values' => $before,
+            'after_values' => ['status' => $status],
+        ]);
+
+        return back()->with('success', $status === 1 ? 'User account approved.' : 'User account deactivated.');
     }
 
     public function settings()

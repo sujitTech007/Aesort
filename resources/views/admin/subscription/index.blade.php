@@ -55,7 +55,7 @@
                                                 <th class="sorting gridjs-th" tabindex="0"
                                                     aria-controls="basic-datatable" rowspan="1" colspan="1"
                                                     aria-label="Office: activate to sort column ascending">
-                                                    Proposed amount (USD)
+                                                    Plan price (CAD)
                                                 </th>
                                                 <th class="sorting gridjs-th" tabindex="0"
                                                     aria-controls="basic-datatable" rowspan="1" colspan="1"
@@ -96,12 +96,12 @@
                                                         <span class="badge bg-warning-subtle text-warning">Draft / unapproved</span>
                                                     @endif
                                                 </td>
-                                                <td>{{ $plan->currency_code ?? 'USD' }} {{ number_format((float) $plan->amount, 2) }}</td>
+                                                <td>{{ $plan->currency_code ?? 'CAD' }} {{ number_format((float) $plan->amount, 2) }}</td>
                                                 <td>{{ @$plan->from_sqft }}</td>
                                                 <td>{{ @$plan->to_sqft }}</td>
                                                 <td>
                                                     <ul>
-                                                        @foreach($plan->features as $feature)
+                                                        @foreach($plan->features ?? [] as $feature)
                                                         <li>{{ \Illuminate\Support\Str::limit($feature, 70) }}</li>
                                                         @endforeach
                                                     </ul>
@@ -114,13 +114,13 @@
                                                         @if((int) $plan->created_by !== (int) Auth::guard('admin')->id() || \App\Models\Admin::count() === 1)
                                                             <form action="{{ route('admin.subscription_plans.approve-pricing', $plan->id) }}" method="POST">
                                                                 @csrf
-                                                                <!-- <label class="form-label small" for="approval-reason-{{ $plan->id }}">{{ (int) $plan->created_by === (int) Auth::guard('admin')->id() ? 'Single-admin exception reason' : 'Approval reason' }}</label> -->
-                                                                <!-- <input id="approval-reason-{{ $plan->id }}" type="text" name="approval_reason" class="form-control form-control-sm mb-1" minlength="8" required> -->
+                                                                <label class="form-label small" for="approval-reason-{{ $plan->id }}">Approval reason</label>
+                                                                <input id="approval-reason-{{ $plan->id }}" type="text" name="approval_reason" class="form-control form-control-sm mb-1" minlength="8" maxlength="1000" required>
+                                                                @error('approval_reason')
+                                                                    <div class="text-danger small">{{ $message }}</div>
+                                                                @enderror
                                                                 <button type="submit" class="btn btn-sm btn-success">Approve</button>
                                                             </form>
-                                                            @if((int) $plan->created_by === (int) Auth::guard('admin')->id())
-                                                                <!-- <div class="small text-warning mt-1">Only one admin exists; this approval is audited as a single-admin exception.</div> -->
-                                                            @endif
                                                         @else
                                                             <!-- <div class="small text-muted mt-2">Requires approval by another administrator.</div> -->
                                                         @endif

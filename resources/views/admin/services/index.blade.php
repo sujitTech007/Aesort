@@ -135,15 +135,3 @@
 
 
 @include('admin.include.footer')
-
-<script>
-document.getElementById('deviceSearch').addEventListener('keyup', function () {
-    let keyword = this.value.toLowerCase().trim();
-    let rows = document.querySelectorAll('#deviceTable tbody tr');
-
-    rows.forEach(row => {
-        let text = row.innerText.toLowerCase();
-        row.style.display = text.includes(keyword) ? '' : 'none';
-    });
-});
-</script>

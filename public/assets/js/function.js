@@ -203,7 +203,7 @@
 		slidesPerView : 1,
 		speed: 1000,
 		spaceBetween: 30,
-		loop: true,
+		loop: document.querySelectorAll('.services-slider .swiper .swiper-slide').length > 3,
 		pagination: {
 			el: '.swiper-pagination',
 			clickable: true,
@@ -501,53 +501,15 @@
 		},
 	});
 
-	/* Contact form validation */
-	var $contactform=$("#contactForm");
-	if($contactform.length){
-		$contactform.validator({focus: false}).on("submit", function (event) {
-			if (!event.isDefaultPrevented()) {
-				event.preventDefault();
-				submitForm();
-			}
+	document.querySelectorAll('#contactForm, #demoRequestForm').forEach(function(form) {
+		form.addEventListener('submit', function() {
+			var submitButton = form.querySelector('button[type="submit"]');
+			if (!submitButton || submitButton.disabled) return;
+
+			submitButton.disabled = true;
+			submitButton.setAttribute('aria-busy', 'true');
 		});
-
-		function submitForm(){
-			/* Initiate Variables With Form Content*/
-			var name = $("#name").val();
-			var email = $("#email").val();
-			var phone = $("#phone").val();
-			var subject = $("#subject").val();
-			var message = $("#msg").val();
-
-			$.ajax({
-				type: "POST",
-				url: "form-process.php",
-				data: "name=" + name + "&email=" + email + "&phone=" + phone + "&subject=" + subject + "&message=" + message,
-				success : function(text){
-					if (text == "success"){
-						formSuccess();
-					} else {
-						submitMSG(false,text);
-					}
-				}
-			});
-		}
-
-		function formSuccess(){
-			$contactform[0].reset();
-			submitMSG(true, "Message Sent Successfully!")
-		}
-
-		function submitMSG(valid, msg){
-			if(valid){
-				var msgClasses = "h3 text-success";
-			} else {
-				var msgClasses = "h3 text-danger";
-			}
-			$("#msgSubmit").removeClass().addClass(msgClasses).text(msg);
-		}
-	}
-	/* Contact form validation end */
+	});
 
 
 	/* Solar form validation */

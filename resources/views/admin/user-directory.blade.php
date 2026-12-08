@@ -16,11 +16,11 @@
             @endforeach
         </div>
 
-        <div class="alert alert-warning">Application user roles are still fixed numeric types. Granular client-user permissions and role editing are not enabled. Admin accounts are managed separately under the AESORT Roles section.</div>
+        <div class="alert alert-warning">Application user roles are fixed numeric types. Admin accounts are managed separately under the AESORT Roles section.</div>
 
         <div class="card"><div class="card-body">
             <div class="table-responsive"><table class="table table-hover align-middle mb-0">
-                <thead><tr><th>User</th><th>Email</th><th>Company</th><th>Account type</th><th>Sites</th><th>Status</th><th>Created</th></tr></thead>
+                <thead><tr><th>User</th><th>Email</th><th>Company</th><th>Account type</th><th>Sites</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
                 <tbody>
                     @forelse($users as $user)
                         <tr>
@@ -34,11 +34,21 @@
                                 @endif
                             </td>
                             <td>{{ number_format($user->sites_count) }}</td>
-                            <td><span class="badge {{ $user->status == 1 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">{{ $user->status == 1 ? 'Active' : 'Inactive' }}</span></td>
+                            <td><span class="badge {{ $user->status == 1 ? 'bg-success-subtle text-success' : 'bg-secondary-subtle text-secondary' }}">{{ $user->status == 1 ? 'Active' : 'Pending / inactive' }}</span></td>
                             <td>{{ $user->created_at?->format('M d, Y') ?? '—' }}</td>
+                            <td>
+                                <form action="{{ route('admin.users.status', $user) }}" method="POST">
+                                    @csrf
+                                    @method('PATCH')
+                                    <input type="hidden" name="status" value="{{ $user->status == 1 ? 0 : 1 }}">
+                                    <button type="submit" class="btn btn-sm {{ $user->status == 1 ? 'btn-outline-danger' : 'btn-success' }}" @if($user->status == 1) onclick="return confirm('Deactivate this user account?')" @endif>
+                                        {{ $user->status == 1 ? 'Deactivate' : 'Approve' }}
+                                    </button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
-                        <tr><td colspan="7" class="text-center text-muted py-4">No user accounts found.</td></tr>
+                        <tr><td colspan="8" class="text-center text-muted py-4">No user accounts found.</td></tr>
                     @endforelse
                 </tbody>
             </table></div>

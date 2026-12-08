@@ -21,7 +21,7 @@ $currentPage = $currentPage ?? 'signup';
 
                         <!-- Logo -->
                         <div class="d-flex align-items-center gap-2 mb-5">
-                            <img src="https://aesort.ca/UAT/public/assets/images/logo1.png" alt="Aesort Logo" class="img-fluid" style="width: 130px;filter: brightness(30);">
+                            <img src="{{ asset('assets/images/logo1.png') }}" alt="Aesort Logo" class="img-fluid" style="width: 130px;filter: brightness(30);">
 
                         </div>
 
@@ -214,6 +214,13 @@ $currentPage = $currentPage ?? 'signup';
                                             Sign Up
                                         </button>
 
+                                    </div>
+
+                                    <div class="col-md-12 text-center mb-3">
+                                        <a href="{{ route('login.google') }}" class="btn py-14 d-flex align-items-center justify-content-center gap-2 w-100 rounded-5 bg-white">
+                                            <img src="https://developers.google.com/identity/images/g-logo.png" alt="Google Logo" style="width:20px; height:20px;">
+                                            <span>Sign up with Google</span>
+                                        </a>
                                     </div>
 
                                     <!-- Login Link -->

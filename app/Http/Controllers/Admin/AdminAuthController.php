@@ -154,7 +154,7 @@ class AdminAuthController extends Controller
     {
         $request->validate([
             'current_password' => 'required|current_password:admin',
-            'new_password' => 'required|min:6|confirmed',
+            'new_password' => 'required|string|min:8|confirmed',
         ]);
 
         $admin = Auth::guard('admin')->user();

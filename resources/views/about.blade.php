@@ -289,8 +289,8 @@
                     </div>
 
                     <div class="counter-content">
-                        <h3><span class="counter">86</span>+</h3>
-                        <p>Project Done</p>
+                        <h3>Commercial</h3>
+                        <p>Building Focus</p>
                     </div>
                 </div>
                 <!-- Counter Item End -->
@@ -304,8 +304,8 @@
                     </div>
 
                     <div class="counter-content">
-                        <h3><span class="counter">120</span>+</h3>
-                        <p>Happy Clients</p>
+                        <h3>Energy</h3>
+                        <p>Performance Insights</p>
                     </div>
                 </div>
                 <!-- Counter Item End -->
@@ -319,8 +319,8 @@
                     </div>
 
                     <div class="counter-content">
-                        <h3><span class="counter">20</span>+</h3>
-                        <p>Award Winning</p>
+                        <h3>Actionable</h3>
+                        <p>Recommendations</p>
                     </div>
                 </div>
                 <!-- Counter Item End -->
@@ -334,8 +334,8 @@
                     </div>
 
                     <div class="counter-content">
-                        <h3><span class="counter">110</span>+</h3>
-                        <p>Rating Customer</p>
+                        <h3>Pilot</h3>
+                        <p>Focused Delivery</p>
                     </div>
                 </div>
                 <!-- Counter Item End -->

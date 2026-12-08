@@ -23,9 +23,24 @@
         </div> 
  
         <div class="contact-form wow fadeInUp" data-wow-delay="0.75s"> 
+
+            @if (session('success'))
+                <div class="alert alert-success" role="status">{{ session('success') }}</div>
+            @endif
+
+            @if ($errors->any())
+                <div class="alert alert-danger" role="alert">
+                    <strong>Please correct the following:</strong>
+                    <ul class="mb-0">
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
  
             <form id="demoRequestForm" 
-                  action="#" 
+                  action="{{ route('request.demo.submit') }}"
                   method="POST"> 
  
                 @csrf 
@@ -39,6 +54,8 @@
                                class="form-control" 
                                placeholder="Full Name" 
                                value="{{ old('name') }}" 
+                               pattern="(?=.*\p{L})(?:\p{L}|\p{N}| |'|\.|-)+"
+                               maxlength="120"
                                required> 
  
                         @error('name') 
@@ -67,6 +84,8 @@
                                class="form-control" 
                                placeholder="Work Email" 
                                value="{{ old('email') }}" 
+                               pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                               maxlength="254"
                                required> 
  
                         @error('email') 
@@ -76,13 +95,16 @@
  
                     <!-- Phone --> 
                     <div class="form-group col-md-6 mb-4"> 
-                        <input type="text" 
+                        <input type="tel"
                                name="phone" 
                                class="form-control" 
                                placeholder="Phone Number" 
                                value="{{ old('phone') }}" 
                                required 
-                               maxlength="10" 
+                               inputmode="numeric"
+                               minlength="10"
+                               maxlength="12"
+                               pattern="[0-9]{10,12}"
                                oninput="this.value = this.value.replace(/[^0-9]/g, '')"> 
  
                         @error('phone') 

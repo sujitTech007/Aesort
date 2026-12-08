@@ -49,7 +49,7 @@ $currentPage = $currentPage ?? 'services';
 			<div class="col-lg-6">
 				<div class="service-hero-image position-relative">
 					<figure class="mb-0">
-						<img src="{{ asset('public/uploads/service-images/' . $service->banner_image) }}"
+						<img src="{{ $service->banner_image ? asset('uploads/service-images/' . $service->banner_image) : asset('assets/images/service-feature-img.jpg') }}"
 							alt="{{ $service->title }}"
 							class="w-100">
 					</figure>
@@ -288,7 +288,7 @@ $currentPage = $currentPage ?? 'services';
 				<div class="col-md-6">
 					<div class="service-feature-image">
 						<figure class="image-anime mb-0 rounded-4 overflow-hidden">
-							<img src="{{ asset('public/assets/images/planning.webp') }}"
+							<img src="{{ asset('assets/images/planning.webp') }}"
 								class="img-fluid w-100"
 								alt="Planning & Strategy">
 						</figure>

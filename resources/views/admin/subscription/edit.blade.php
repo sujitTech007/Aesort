@@ -12,7 +12,7 @@
 
     </div>
 
-    <div class="alert alert-warning">This plan is a USD proposal. Saving changes resets approval; a different administrator must approve it before checkout.</div>
+    <div class="alert alert-warning">This plan is a CAD proposal. Saving changes resets approval; an administrator must approve it before checkout.</div>
 
     <form method="POST" action="{{ route('admin.subscription_plans.update', $subscriptionPlan->id) }}">
         @csrf
@@ -24,8 +24,8 @@
         </div>
 
         <div class="mb-3">
-            <label>Proposed amount (USD)</label>
-            <input type="number" step="0.01" name="amount" class="form-control" value="{{ old('amount', $subscriptionPlan->amount) }}" required>
+            <label>Proposed amount (CAD)</label>
+            <input type="number" min="0" step="0.01" name="amount" class="form-control" value="{{ old('amount', $subscriptionPlan->amount) }}" required>
         </div>
 
         <div class="mb-3">

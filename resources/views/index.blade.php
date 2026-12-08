@@ -126,13 +126,13 @@
                                     <a href="{{ route('service.detail', $service->slug) }}" class="service-box-link"></a>
                                     <div class="service-image">
                                         <figure>
-                                            <img src="{{ asset('public/uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
+                                            <img src="{{ $service->banner_image ? asset('uploads/service-images/' . $service->banner_image) : asset('assets/images/service-feature-img.jpg') }}" alt="{{ $service->title }}">
                                         </figure>                                       
                                     </div>
 
                                     <div class="service-content">
                                         <h3>{{ $service->title }}</h3>
-                                        <p>{{ Str::limit($service->short_description, 80) }}</p>
+                                        <p>{{ Str::words($service->short_description, 12, '...') }}</p>
                                     </div>
                                 </div>
                             </div>
@@ -396,12 +396,12 @@
         <div class="package-icon-box"> <img src="assets/images/icon-pricing-1.svg" alt=""> </div>
         <div class="price-header">
             <h2>Basic</h2>
+            <p class="mb-0"><strong>$399 CAD / month</strong></p>
         </div>
         <div class="price-body">
             <ul>
-              <li>Pricing is based on building size, service scope, and applicable requirements.</li>
-<li>Contact AESORT for a tailored commercial pricing proposal.</li>
-                <li>Includes essential energy monitoring, standard dashboard access, and utility monitoring. Custom quote for spaces over 5,000 sq. ft.</li>
+                <li>For buildings up to 2,000 sq ft.</li>
+                <li>Includes essential energy monitoring, standard dashboard access, and utility monitoring.</li>
             </ul>
         </div> <!-- <div class="price-buy-button"> <a href="{{ route('contact') }}" class="btn-default">Subscribe</a> </div> -->
     </div> <!-- Pricing Item Box End -->
@@ -412,12 +412,12 @@
         <div class="package-icon-box"> <img src="assets/images/icon-pricing-2.svg" alt=""> </div>
         <div class="price-header">
             <h2>Standard</h2>
+            <p class="mb-0"><strong>$599 CAD / month</strong></p>
         </div>
         <div class="price-body">
             <ul>
-                <li>Pricing is based on building size, service scope, and applicable requirements.</li>
-<li>Contact AESORT for a tailored commercial pricing proposal.</li>
-                <li>Includes enhanced energy analytics, performance insights, and detailed reporting. Custom quote for spaces over 5,000 sq. ft.</li>
+                <li>For buildings 2,001-5,000 sq ft.</li>
+                <li>Includes enhanced energy analytics, performance insights, and detailed reporting.</li>
             </ul>
         </div> <!-- <div class="price-buy-button"> <a href="{{ route('contact') }}" class="btn-default">Subscribe</a> </div> -->
     </div> <!-- Pricing Item Box End -->
@@ -437,7 +437,7 @@
 
         <div class="price-body">
             <ul>
-                <li>Pricing is based on the scope of analysis and reporting requirements.</li>
+                <li>Custom pricing for buildings over 5,000 sq ft.</li>
                 <li>Detailed energy insights covering consumption patterns, cost-saving opportunities, and environmental performance.</li>
                 <li>Report-based service for customers requiring detailed analysis and decision-support insights.</li>
             </ul>
@@ -475,37 +475,28 @@
             <div class="col-lg-6">
                 <div class="skills-box">
                     <!-- Skill Item Start -->
-                    <div class="skillbar" data-percent="95%">
+                    <div class="skillbar">
                         <div class="skill-data">
                             <div class="title">Energy Monitoring</div>
-                            <div class="count">95%</div>
-                        </div>
-                        <div class="skill-progress">
-                            <div class="count-bar"></div>
+                            <div class="count">Core service</div>
                         </div>
                     </div>
                     <!-- Skill Item End -->
 
                     <!-- Skill Item Start -->
-                    <div class="skillbar" data-percent="80%">
+                    <div class="skillbar">
                         <div class="skill-data">
-                            <div class="title">Hybrid Energy</div>
-                            <div class="count">80%</div>
-                        </div>
-                        <div class="skill-progress">
-                            <div class="count-bar"></div>
+                            <div class="title">Building Analytics</div>
+                            <div class="count">Data insights</div>
                         </div>
                     </div>
                     <!-- Skill Item End -->
 
                     <!-- Skill Item Start -->
-                    <div class="skillbar" data-percent="70%">
+                    <div class="skillbar">
                         <div class="skill-data">
-                            <div class="title">Marketing</div>
-                            <div class="count">70%</div>
-                        </div>
-                        <div class="skill-progress">
-                            <div class="count-bar"></div>
+                            <div class="title">Energy Recommendations</div>
+                            <div class="count">Actionable guidance</div>
                         </div>
                     </div>
                     <!-- Skill Item End -->
@@ -747,7 +738,7 @@
 </div>
 <!-- Why Choose us Section End -->
 
-<!-- Solar Calculator Section Start -->
+<!-- Energy Calculator Section Start -->
 <div class="solar-calculator">
     <div class="container">
         <div class="row">
@@ -764,13 +755,12 @@
 
                         <div class="col-lg-7">
                             <div class="solar-form">
-                                <form id="solarForm">
+                                <form id="solarForm" novalidate>
                                     <div class="row">
 
                                         <div class="form-group col-md-6 mb-3">
                                             <select name="category" class="form-control" required>
                                                 <option value="">Select Category</option>
-                                                <option value="Residential">Residential</option>
                                                 <option value="Commercial">Commercial</option>
                                             </select>
                                         </div>
@@ -792,13 +782,13 @@
 
                                         <div class="form-group col-md-6 mb-3">
                                             <input type="number" name="bill" class="form-control"
-                                                placeholder="Average Monthly Electricity Bill (CAD)" min="0" step="0.01"
+                                                placeholder="Average Monthly Energy Bill (CAD)" min="1" max="1000000" step="0.01"
                                                 required>
                                         </div>
 
                                         <div class="form-group col-md-6 mb-3">
                                             <input type="number" name="capacity" class="form-control"
-                                                placeholder="Estimated System Capacity (kW)" min="0" step="0.1"
+                                                placeholder="Commercial Building Area (sq ft)" min="1" max="1000000" step="1"
                                                 required>
                                         </div>
 
@@ -809,12 +799,11 @@
                                         </div>
 
                                         <div class="col-md-12 mt-3">
-                                            <div id="calculatorResult" class="alert alert-success d-none"></div>
+                                            <div id="calculatorResult" class="alert alert-success d-none" aria-live="polite"></div>
                                         </div>
 
                                         <div class="col-md-12">
-                                            <small class="text-muted">This is an initial estimate — actual savings are
-                                                verified during your pilot.</small>
+                                            <small class="text-muted">Illustrative range only. Actual savings depend on building data and are assessed during a pilot.</small>
                                         </div>
                                     </div>
                                 </form>
@@ -828,26 +817,31 @@
 </div>
 
 <script>
-    document.getElementById('solarForm').addEventListener('submit', function(e) {
+    const calculatorForm = document.getElementById('solarForm');
+    calculatorForm.addEventListener('submit', function(e) {
         e.preventDefault();
+        const resultBox = document.getElementById('calculatorResult');
+
+        if (!calculatorForm.checkValidity()) {
+            resultBox.textContent = 'Please complete the required fields with valid values. Monthly bill and building area must each be between 1 and 1,000,000.';
+            resultBox.classList.remove('d-none', 'alert-success');
+            resultBox.classList.add('alert-danger');
+            return;
+        }
 
         const bill = parseFloat(document.querySelector('[name="bill"]').value);
         const capacity = parseFloat(document.querySelector('[name="capacity"]').value);
 
-        // Only bill and system size are required for the calculation
-        if (!bill || bill <= 0 || !capacity || capacity <= 0) {
-            alert('Please enter a valid electricity bill and system size.');
+        if (!Number.isFinite(bill) || bill < 1 || bill > 1000000 ||
+            !Number.isFinite(capacity) || capacity < 1 || capacity > 1000000) {
+            resultBox.textContent = 'Monthly bill and building area must each be between 1 and 1,000,000.';
+            resultBox.classList.remove('d-none', 'alert-success');
+            resultBox.classList.add('alert-danger');
             return;
         }
 
-        // Estimated energy savings
-        const savingsRate = 0.70;
-        const costPerKW = 3000;
-
-        const monthlySaving = bill * savingsRate;
-        const yearlySaving = monthlySaving * 12;
-        const estimatedSystemCost = capacity * costPerKW;
-        const paybackYears = estimatedSystemCost / yearlySaving;
+        const monthlySavingsLow = bill * 0.05;
+        const monthlySavingsHigh = bill * 0.15;
 
         const formatCAD = (amount) => {
             return new Intl.NumberFormat('en-CA', {
@@ -859,19 +853,16 @@
 
         const resultHTML = `
             <strong>Estimated Energy Savings</strong><br>
-            Estimated Monthly Savings: ${formatCAD(monthlySaving)}<br>
-            Estimated Annual Savings: ${formatCAD(yearlySaving)}<br>
-            Estimated System Cost: ${formatCAD(estimatedSystemCost)}<br>
-            Estimated Payback Period: ${paybackYears.toFixed(1)} years
+            Estimated Monthly Savings Range: ${formatCAD(monthlySavingsLow)} – ${formatCAD(monthlySavingsHigh)}<br>
+            Estimated Annual Savings Range: ${formatCAD(monthlySavingsLow * 12)} – ${formatCAD(monthlySavingsHigh * 12)}
         `;
 
-        const resultBox = document.getElementById('calculatorResult');
-
         resultBox.innerHTML = resultHTML;
-        resultBox.classList.remove('d-none');
+        resultBox.classList.remove('d-none', 'alert-danger');
+        resultBox.classList.add('alert-success');
     });
 </script>
-<!-- Solar Calculator Section End -->
+<!-- Energy Calculator Section End -->
 
 <!-- Latest News Section Start -->
 <div class="latest-news">
@@ -901,7 +892,7 @@
 
                         <figure class="image-anime">
 
-                            <img src="{{ asset('public/uploads/blog-images/' . $blog->image) }}" alt="{{ $blog->title }}">
+                            <img src="{{ $blog->image ? asset('uploads/blog-images/' . $blog->image) : asset('assets/images/post-1.jpg') }}" alt="{{ $blog->title }}">
 
                         </figure>
 

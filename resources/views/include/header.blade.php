@@ -26,7 +26,7 @@
 
     <!-- Favicon Icon -->
 
-    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/loader-icon.png') }}">
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/images/loader-Icon.png') }}">
 
     <!-- Google Fonts css-->
 

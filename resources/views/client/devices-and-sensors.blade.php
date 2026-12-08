@@ -113,7 +113,7 @@
 
                                             <tbody>
 
-                                                @foreach($devices as $device)
+                                                @forelse($devices as $device)
 
                                                 <tr id="deviceRow{{ $device->id }}">
 
@@ -163,7 +163,11 @@
 
                                                 </tr>
 
-                                                @endforeach
+                                                @empty
+                                                <tr>
+                                                    <td colspan="8" class="text-center">No devices found.</td>
+                                                </tr>
+                                                @endforelse
 
                                             </tbody>
 

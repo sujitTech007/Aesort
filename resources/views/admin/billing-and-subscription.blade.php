@@ -99,12 +99,13 @@
                                         
                                         @endphp
                                              @foreach($subscriptions as $index => $subscription)
+                                                @php($purchaseUserName = $subscription->user?->name ?: $subscription->site?->user?->name)
                                                 <tr class="odd">
                                                     <td>{{ $i++ }}</td>
-                                                    <td>{{ $subscription->user->name ?? '-' }}</td>
+                                                    <td>{{ $purchaseUserName ?: '-' }}</td>
                                                     <td>{{ $subscription->site->name ?? '-' }}</td>
                                                     <td>{{ $subscription->plan->name ?? '-' }}</td>
-                                                    <td>${{ number_format($subscription->amount, 2) }}</td>
+                                                    <td>{{ $subscription->currency_code ?? 'CAD' }} {{ number_format($subscription->amount, 2) }}</td>
                                                   <td>
                                                         {{ $subscription->start_date ? \Carbon\Carbon::parse($subscription->start_date)->format('d M Y') : '-' }}
                                                     </td>
@@ -161,15 +162,3 @@
 </div>
 
 @include('admin.include.footer')
-
-<script>
-document.getElementById('deviceSearch').addEventListener('keyup', function () {
-    let keyword = this.value.toLowerCase().trim();
-    let rows = document.querySelectorAll('#deviceTable tbody tr');
-
-    rows.forEach(row => {
-        let text = row.innerText.toLowerCase();
-        row.style.display = text.includes(keyword) ? '' : 'none';
-    });
-});
-</script>

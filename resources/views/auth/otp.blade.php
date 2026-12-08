@@ -119,13 +119,10 @@ OTP sent to <strong>{{ $masked }}</strong>
 
 
 
-<input maxlength="1" class="otp-box form-control" style="width:60px;text-align:center;font-size:20px;" />
-
-<input maxlength="1" class="otp-box form-control" style="width:60px;text-align:center;font-size:20px;" />
-
-<input maxlength="1" class="otp-box form-control" style="width:60px;text-align:center;font-size:20px;" />
-
-<input maxlength="1" class="otp-box form-control" style="width:60px;text-align:center;font-size:20px;" />
+<input maxlength="4" class="otp-box form-control" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" aria-label="OTP digit 1" style="width:60px;text-align:center;font-size:20px;" />
+<input maxlength="1" class="otp-box form-control" inputmode="numeric" pattern="[0-9]" aria-label="OTP digit 2" style="width:60px;text-align:center;font-size:20px;" />
+<input maxlength="1" class="otp-box form-control" inputmode="numeric" pattern="[0-9]" aria-label="OTP digit 3" style="width:60px;text-align:center;font-size:20px;" />
+<input maxlength="1" class="otp-box form-control" inputmode="numeric" pattern="[0-9]" aria-label="OTP digit 4" style="width:60px;text-align:center;font-size:20px;" />
 
 
 
@@ -154,12 +151,12 @@ OTP sent to <strong>{{ $masked }}</strong>
 
 
 <div class="col-md-12 text-center mb-3">
-
 <button type="submit" class="btn-default">Verify OTP</button>
-
 </div>
 
-
+<div class="col-md-12 text-center mb-3">
+<a href="{{ route('login') }}">Change phone number</a>
+</div>
 
 <div class="col-md-12 text-center">
 
@@ -227,6 +224,12 @@ document.addEventListener('DOMContentLoaded',function(){
 
 const boxes=document.querySelectorAll('.otp-box');
 
+function fillFrom(startIndex,digits){
+const values=digits.replace(/[^0-9]/g,'').slice(0,boxes.length-startIndex);
+values.split('').forEach((digit,offset)=>{boxes[startIndex+offset].value=digit;});
+const nextIndex=Math.min(startIndex+values.length,boxes.length-1);
+boxes[nextIndex].focus();
+}
 
 
 boxes.forEach((box,index)=>{
@@ -235,9 +238,14 @@ boxes.forEach((box,index)=>{
 
 box.addEventListener('input',function(){
 
+const digits=this.value.replace(/[^0-9]/g,'');
 
+if(digits.length>1){
+fillFrom(index,digits);
+return;
+}
 
-this.value=this.value.replace(/[^0-9]/g,'');
+this.value=digits;
 
 
 
@@ -251,6 +259,14 @@ boxes[index+1].focus();
 
 });
 
+box.addEventListener('paste',function(e){
+const clipboard=e.clipboardData || window.clipboardData;
+if(!clipboard)return;
+const digits=clipboard.getData('text').replace(/[^0-9]/g,'');
+if(!digits)return;
+e.preventDefault();
+fillFrom(index,digits);
+});
 
 
 box.addEventListener('keydown',function(e){

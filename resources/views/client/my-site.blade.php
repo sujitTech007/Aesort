@@ -13,7 +13,7 @@
             <div class="col-9">
                 <div class="card">
                     <div class="card-body">
-                        <h4 class="header-title">Basic Data Table</h4>
+                        <h4 class="header-title">Sites</h4>
                         <div id="basic-datatable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
                             <div class="row py-2">
                                
@@ -145,7 +145,7 @@
                                                                     </button>
                                                                 @else
                                                                     <button type="submit" class="btn bg-success">
-                                                                        <i class="ri-wallet-line"> </i> Pay ${{ $subscription->amount }}
+                                                                        <i class="ri-wallet-line"> </i> Pay {{ $subscription->currency_code ?? 'CAD' }} {{ number_format((float) $subscription->amount, 2) }}
                                                                     </button>
                                                                 @endif
                                                             </form>
@@ -192,7 +192,7 @@
                                             @endforeach
                                             @else
                                             <tr>
-                                                <td colspan="7" class="text-center">No clients found.</td>
+                                                <td colspan="7" class="text-center">No sites found.</td>
                                             </tr>
                                             @endif
                                         </tbody>

@@ -30,7 +30,7 @@
 
                                     <div class="card-body">
 
-                                        <h4 class="header-title">Basic Data Table</h4>
+                                        <h4 class="header-title">Subscription History</h4>
 
                                         <div id="basic-datatable_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer">
 
@@ -186,7 +186,7 @@
 
                                                                     <td>{{ $subscription->plan->name ?? '-' }}</td>
 
-                                                                    <td>${{ number_format($subscription->amount, 2) }}</td>
+                                                                    <td>{{ $subscription->currency_code ?? 'CAD' }} {{ number_format($subscription->amount, 2) }}</td>
 
                                                                 <td>
 

@@ -109,7 +109,7 @@ $i = ($sites->currentPage() - 1) * $sites->perPage() + 1;
                                                 @foreach ($sites as $site)
                                                     <tr class="odd">
                                                         <td class="dtr-control sorting_1" tabindex="0">{{ $i++ }}</td>
-                                                        <td>{{ $site->user->name }}</td>
+                                                        <td>{{ $site->user?->name ?? 'Unassigned' }}</td>
                                                         <td>{{ $site->portfolio_name ?: 'Unassigned' }}</td>
                                                         <td>{{ $site->province ?: 'Not set' }}</td>
                                                         <td>{{ $site->name }}</td>
@@ -410,18 +410,6 @@ $i = ($sites->currentPage() - 1) * $sites->perPage() + 1;
 </div>
 
 @include('admin.include.footer')
-
-<script>
-document.getElementById('deviceSearch').addEventListener('keyup', function () {
-    let keyword = this.value.toLowerCase().trim();
-    let rows = document.querySelectorAll('#deviceTable tbody tr');
-
-    rows.forEach(row => {
-        let text = row.innerText.toLowerCase();
-        row.style.display = text.includes(keyword) ? '' : 'none';
-    });
-});
-</script>
 
 <script>
     // Helper to build a table row HTML for a client

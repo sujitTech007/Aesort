@@ -36,9 +36,6 @@
     <link href="{{ asset('assets/admin/css/custom.css') }}" rel="stylesheet" type="text/css">
     <!-- Admin Favicon -->
     <link rel="shortcut icon" href="{{ asset('assets/admin/images/favicon.ico') }}">
-    <!-- Theme Config -->
-    <script src="{{ asset('assets/admin/js/config.js') }}"></script>
-
 <link rel="stylesheet" type="text/css" href="{{ asset('assets/css/monitoring.css') }}">
  <style>
        

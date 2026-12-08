@@ -58,7 +58,23 @@ $currentPage = $currentPage ?? 'contact';
                     <h2>Get In Touch With Us</h2>
                 </div>
 
-                <form id="contactForm" action="#" method="POST">
+                @if (session('success'))
+                    <div class="alert alert-success" role="status">{{ session('success') }}</div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Please correct the following:</strong>
+                        <ul class="mb-0">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form id="contactForm" action="{{ route('contact.submit') }}" method="POST">
+                    @csrf
 
                     <div class="row">
 
@@ -67,6 +83,9 @@ $currentPage = $currentPage ?? 'contact';
                                    name="name"
                                    class="form-control"
                                    placeholder="Name"
+                                   value="{{ old('name') }}"
+                                   pattern="(?=.*\p{L})(?:\p{L}|\p{N}| |'|\.|-)+"
+                                   maxlength="120"
                                    required>
                         </div>
 
@@ -75,14 +94,22 @@ $currentPage = $currentPage ?? 'contact';
                                    name="email"
                                    class="form-control"
                                    placeholder="Email"
+                                   value="{{ old('email') }}"
+                                   pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+                                   maxlength="254"
                                    required>
                         </div>
 
                         <div class="form-group col-md-6 mb-3">
-                            <input type="text"
+                            <input type="tel"
                                    name="phone"
                                    class="form-control"
                                    placeholder="Phone"
+                                   value="{{ old('phone') }}"
+                                   inputmode="numeric"
+                                   pattern="[0-9]{10,12}"
+                                   minlength="10"
+                                   maxlength="12"
                                    required>
                         </div>
 
@@ -91,6 +118,8 @@ $currentPage = $currentPage ?? 'contact';
                                    name="subject"
                                    class="form-control"
                                    placeholder="Subject"
+                                   value="{{ old('subject') }}"
+                                   maxlength="200"
                                    required>
                         </div>
 
@@ -99,6 +128,8 @@ $currentPage = $currentPage ?? 'contact';
                                    name="company"
                                    class="form-control"
                                    placeholder="Company / Organization"
+                                   value="{{ old('company') }}"
+                                   maxlength="200"
                                    required>
                         </div>
 
@@ -150,6 +181,8 @@ $currentPage = $currentPage ?? 'contact';
                                       class="form-control"
                                       rows="4"
                                       placeholder="Write a Message"
+                                      minlength="10"
+                                      maxlength="5000"
                                       required></textarea>
                         </div>
 

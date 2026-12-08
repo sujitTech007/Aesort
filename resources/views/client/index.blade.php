@@ -63,6 +63,26 @@
 
                                     </div>
                                 </div>
+                                <div class="card mt-3">
+                                    <div class="card-body">
+                                        <h5 class="fw-bold mb-3">Energy Consumption (Last 7 Days)</h5>
+                                        @if($consumptionValues->isNotEmpty())
+                                            <div style="height: 300px;">
+                                                <canvas
+                                                    id="consumption-chart"
+                                                    data-labels="{{ json_encode($consumptionLabels) }}"
+                                                    data-values="{{ json_encode($consumptionValues) }}"
+                                                    aria-label="Daily energy consumption chart"
+                                                    role="img"></canvas>
+                                            </div>
+                                            <p id="consumption-chart-fallback" class="text-muted mt-2" hidden>
+                                                The chart could not be loaded. Your energy readings are still available.
+                                            </p>
+                                        @else
+                                            <p class="text-muted mb-0">No energy consumption data available yet.</p>
+                                        @endif
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

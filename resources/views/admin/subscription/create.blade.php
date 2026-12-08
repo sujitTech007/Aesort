@@ -12,7 +12,7 @@
 
     </div>
 
-    <div class="alert alert-warning">This plan is a USD pricing proposal. It cannot be purchased until a different administrator approves it.</div>
+    <div class="alert alert-warning">This CAD pricing proposal cannot be purchased until an administrator approves it.</div>
 
     <form method="POST" action="{{ route('admin.subscription_plans.store') }}">
         @csrf
@@ -23,8 +23,8 @@
         </div>
 
         <div class="mb-3">
-            <label>Proposed amount (USD)</label>
-            <input type="number" step="0.01" name="amount" class="form-control" value="{{ old('amount') }}" required>
+            <label>Proposed amount (CAD)</label>
+            <input type="number" min="0" step="0.01" name="amount" class="form-control" value="{{ old('amount') }}" required>
         </div>
 
         <div class="mb-3">

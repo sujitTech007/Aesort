@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 use App\Http\Controllers\PagesController;
+use App\Http\Controllers\ContactRequestController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\GoogleController;
@@ -39,6 +40,7 @@ Route::get('/services-detail/{slug}', [PagesController::class, 'serviceDetail'])
 Route::get('/blog', [PagesController::class, 'blog'])->name('blog');
 Route::get('/blog/{slug?}', [PagesController::class, 'blogDetail'])->name('blog.detail');
 Route::get('/contact', [PagesController::class, 'contact'])->name('contact');
+Route::post('/contact', [ContactRequestController::class, 'storeContact'])->name('contact.submit');
 Route::get('/subscription', [PagesController::class, 'subscription'])->name('subscription');
 Route::get('/login', [PagesController::class, 'login'])->name('login');
 Route::get('/signup', [PagesController::class, 'signup'])->name('signup');
@@ -51,6 +53,7 @@ Route::get('/damage-policy', [PagesController::class, 'damagePolicy'])->name('da
 Route::get('/support-policy', [PagesController::class, 'supportPage'])->name('support.page');
 
 Route::get('/request-a-demo', [PagesController::class, 'requestDemo'])->name('request.demo');
+Route::post('/request-a-demo', [ContactRequestController::class, 'storeDemo'])->name('request.demo.submit');
 
 Route::get('/how-it-work', [PagesController::class, 'howItWork'])->name('how.it.work');
 Route::get('/trust-and-methodology', [PagesController::class, 'trustAndMethodology'])->name('trust.and.methodology');
@@ -226,6 +229,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/notifications', [AdminPagesController::class, 'notifications'])->name('notifications');
         Route::get('/billing', [AdminPagesController::class, 'billing'])->name('billing');
         Route::get('/users', [AdminPagesController::class, 'users'])->name('users');
+        Route::patch('/users/{user}/status', [AdminPagesController::class, 'updateUserStatus'])
+            ->whereNumber('user')
+            ->name('users.status');
         Route::get('/settings', [AdminPagesController::class, 'settings'])->name('settings');
         Route::get('/profile', [AdminPagesController::class, 'profile'])->name('profile');
 

@@ -39,7 +39,7 @@
 
                         <div class="service-image">
                             <figure>
-                                <img src="{{ asset('public/uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
+                                <img src="{{ $service->banner_image ? asset('uploads/service-images/' . $service->banner_image) : asset('assets/images/service-feature-img.jpg') }}" alt="{{ $service->title }}">
                             </figure>
 
                             <!-- <div class="service-icon">
@@ -49,7 +49,7 @@
 
                         <div class="service-content">
                             <h3>{{ $service->title }}</h3>
-                            <p>{{ Str::limit($service->short_description, 80) }}</p>
+                            <p>{{ Str::words($service->short_description, 12, '...') }}</p>
                         </div>
                     </div>
                     <!-- Service Item End -->

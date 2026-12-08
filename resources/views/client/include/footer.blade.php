@@ -297,6 +297,19 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="{{ asset('assets/js/analytics-demo.js') }}"></script>
 
+<!-- Theme dependencies -->
+<script src="{{ asset('assets/js/validator.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.slicknav.js') }}"></script>
+<script src="{{ asset('assets/js/swiper-bundle.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.waypoints.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.counterup.min.js') }}"></script>
+<script src="{{ asset('assets/js/jquery.magnific-popup.min.js') }}"></script>
+<script src="{{ asset('assets/js/SmoothScroll.js') }}"></script>
+<script src="{{ asset('assets/js/parallaxie.js') }}"></script>
+<script src="{{ asset('assets/js/gsap.min.js') }}"></script>
+<script src="{{ asset('assets/js/ScrollTrigger.min.js') }}"></script>
+<script src="{{ asset('assets/js/magiccursor.js') }}"></script>
+<script src="{{ asset('assets/js/splitType.js') }}"></script>
 
 <!-- Media -->
 <script src="{{ asset('assets/js/jquery.mb.YTPlayer.min.js') }}"></script>
@@ -306,7 +319,40 @@
 
 <!-- Main JS -->
 <script src="{{ asset('assets/js/function.js') }}"></script>
-<script src="{{ asset('assets/js/theme-panel.js') }}"></script>
+
+<script>
+    (function () {
+        var canvas = document.getElementById('consumption-chart');
+        if (!canvas) return;
+
+        if (typeof window.Chart !== 'function') {
+            document.getElementById('consumption-chart-fallback').hidden = false;
+            return;
+        }
+
+        new window.Chart(canvas, {
+            type: 'line',
+            data: {
+                labels: JSON.parse(canvas.dataset.labels),
+                datasets: [{
+                    label: 'Energy (kWh)',
+                    data: JSON.parse(canvas.dataset.values),
+                    borderColor: '#198754',
+                    backgroundColor: 'rgba(25, 135, 84, 0.12)',
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    })();
+</script>
 
 <!-- Bootstrap Select -->
 @if(Route::is('login') || Route::is('signup') || Route::is('password.request'))
@@ -319,20 +365,6 @@
     </script>
 @endif
 
-<!-- Admin Vendor JS -->
-<script src="{{ asset('assets/admin/js/vendor.min.js') }}"></script>
-
-<!-- Admin App JS -->
-<script src="{{ asset('assets/admin/js/app.js') }}"></script>
-
-<!-- Apex Charts -->
-<script src="{{ asset('assets/admin/js/apexcharts.min.js') }}"></script>
-
-<!-- Dashboard JS -->
-<script src="{{ asset('assets/admin/js/dashboard.js') }}"></script>
-
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="{{ asset('assets/js/analytics-demo.js') }}"></script>
 <!-- Accordion Script -->
 <script>
     $('.accordian-body').on('show.bs.collapse', function () {

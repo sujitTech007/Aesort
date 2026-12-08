@@ -16,8 +16,29 @@ class ClientController extends Controller
 {
     public function dashboard()
     {
-        $totalSites = Site::where('user_id', auth()->id())->count();
-        return view('client.index', compact('totalSites'));
+        $userId = auth()->id();
+        $totalSites = Site::where('user_id', $userId)->count();
+        $endAt = now();
+        $dailyReadings = DeviceReading::query()
+            ->whereIn('device_id', Device::query()
+                ->whereHas('site', fn ($query) => $query->where('user_id', $userId))
+                ->select('id'))
+            ->whereNotNull('reading_time')
+            ->whereNotNull('energy')
+            ->whereBetween('reading_time', [$endAt->copy()->subDays(6)->startOfDay(), $endAt])
+            ->selectRaw('DATE(reading_time) as reading_date, SUM(energy) as total_energy')
+            ->groupByRaw('DATE(reading_time)')
+            ->orderBy('reading_date')
+            ->get();
+
+        $consumptionLabels = $dailyReadings
+            ->map(fn ($reading) => \Carbon\Carbon::parse($reading->reading_date)->format('M j'))
+            ->values();
+        $consumptionValues = $dailyReadings
+            ->map(fn ($reading) => round((float) $reading->total_energy, 2))
+            ->values();
+
+        return view('client.index', compact('totalSites', 'consumptionLabels', 'consumptionValues'));
     }
     public function profile()
     {

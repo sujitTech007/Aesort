@@ -171,6 +171,9 @@ class PagesController extends Controller
     public function login()
 
     {
+        if (auth()->check()) {
+            return redirect()->route('client.dashboard');
+        }
 
         return $this->view('auth.login', ['currentPage' => 'login']);
 

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Laravel\Socialite\Facades\Socialite;
 
 class GoogleController extends Controller
@@ -40,9 +41,12 @@ class GoogleController extends Controller
 
             return redirect()->route('client.dashboard')->with('success', 'Login successfully');
 
-        } catch (\Exception $e) {
-             dd($e);
-            return redirect()->route('login')->with('error', $e->getMessage());
+        } catch (\Throwable $exception) {
+            Log::error('Google sign-in callback failed.', ['exception' => $exception::class]);
+
+            return redirect()->route('login')->withErrors([
+                'google' => 'Google sign-in could not be completed. Please try again.',
+            ]);
         }
     }
 }
