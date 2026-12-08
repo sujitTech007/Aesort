@@ -21,17 +21,17 @@
 
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">Name</label>
-                                <input type="text" name="name" class="form-control" value="{{ Auth::user()->name }}" required>
+                                <input type="text" name="name" class="form-control" value="{{ $admin->name }}" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">Email</label>
-                                <input type="email" name="email" class="form-control" value="{{ Auth::user()->email }}" required>
+                                <input type="email" name="email" class="form-control" value="{{ $admin->email }}" required>
                             </div>
 
                             <div class="mb-3">
                                 <label class="form-label fw-semibold">Phone</label>
-                                <input type="text" name="phone" class="form-control" value="{{ Auth::user()->phone ?? '' }}">
+                                <input type="text" name="phone" class="form-control" value="{{ $admin->phone ?? '' }}">
                             </div>
 
 

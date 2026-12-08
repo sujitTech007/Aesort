@@ -87,15 +87,15 @@ class AdminBlogController extends Controller
         $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string|max:500',
-            'content' => 'required|string',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp',
-            'status' => 'required',
+            'content' => 'nullable|string',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'status' => 'required|in:0,1',
         ]);
 
         $blog = new \App\Models\Blog();
         $blog->title = $request->title;
         $blog->description = $request->description;
-        $blog->content = $request->content;
+        $blog->content = $request->input('content', '');
         $blog->status = $request->status;
 
         if ($request->hasFile('image')) {

@@ -13,39 +13,57 @@
 
         <div class="mb-3">
             <label for="serviceBannerImage">Banner image</label>
-            <input type="file" id="serviceBannerImage" name="banner_image" class="form-control" accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,image/" required>
+            <input type="file" id="serviceBannerImage" name="banner_image" class="form-control" accept="image/*" required>
             <div id="serviceBannerFilename" class="form-text">No image selected.</div>
             <div id="serviceBannerPreview" class="mt-2"></div>
+            @error('banner_image')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
         
         <div class="mb-3">
             <label for="serviceIcon">Service icon</label>
-            <input type="file" id="serviceIcon" name="icon" class="form-control" accept="image/jpeg,image/png,image/gif,image/svg+xml,image/webp,image/" required>
+            <input type="file" id="serviceIcon" name="icon" class="form-control" accept="image/*" required>
             <div id="serviceIconFilename" class="form-text">No icon selected.</div>
             <div id="serviceIconPreview" class="mt-2"></div>
+            @error('icon')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Title</label>
             <input type="text" name="title" class="form-control" value="{{ old('title') }}" required>
+            @error('title')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Short Description</label>
             <input type="text" name="short_description" class="form-control" value="{{ old('short_description') }}" required>
+            @error('short_description')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Description</label>
             <textarea name="description" id="contentEditor" rows="25" class="form-control">{{ old('description') }}</textarea>
+            @error('description')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Status</label>
             <select name="status" class="form-control" required>
-                <option value="1">Active</option>
-                <option value="0">Inactive</option>
+                <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active</option>
+                <option value="0" {{ old('status') == '0' ? 'selected' : '' }}>Inactive</option>
             </select>
+            @error('status')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <button type="submit" class="btn btn-primary">Create</button>
@@ -58,6 +76,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     let editorInstance;
+    const form = document.querySelector('#blogForm');
+    const contentTextarea = document.querySelector('#contentEditor');
 
     const bindImagePreview = (inputId, previewId, filenameId, maxWidth, maxHeight) => {
         const input = document.getElementById(inputId);
@@ -83,17 +103,20 @@ document.addEventListener('DOMContentLoaded', function() {
     bindImagePreview('serviceBannerImage', 'serviceBannerPreview', 'serviceBannerFilename', 240, 160);
     bindImagePreview('serviceIcon', 'serviceIconPreview', 'serviceIconFilename', 80, 80);
 
-    ClassicEditor
-        .create(document.querySelector('#contentEditor'))
-        .then(editor => {
-            editorInstance = editor;
-        })
-        .catch(error => console.error(error));
+    if (typeof ClassicEditor !== 'undefined') {
+        ClassicEditor
+            .create(contentTextarea)
+            .then(editor => {
+                editorInstance = editor;
+            })
+            .catch(error => console.error(error));
+    }
 
     // Sync CKEditor data before form submit
-    document.querySelector('#blogForm').addEventListener('submit', function(e){
-        const contentTextarea = document.querySelector('#contentEditor');
-        contentTextarea.value = editorInstance.getData(); // set textarea value from editor
+    form.addEventListener('submit', function(){
+        if (editorInstance) {
+            contentTextarea.value = editorInstance.getData();
+        }
     });
 });
 </script>

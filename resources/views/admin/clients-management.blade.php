@@ -638,12 +638,6 @@
                 ).show();
             }
 
-            /* VIEW */
-            if (btn.classList.contains('btn-view')) {
-                new bootstrap.Modal(
-                    document.getElementById('viewClientModal-' + id)
-                ).show();
-            }
         });
 
         /* ================= EDIT CLIENT ================= */

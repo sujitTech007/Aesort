@@ -147,9 +147,9 @@ class PagesController extends Controller
         return view('admin.notifications');
     }
 
-    public function billing()
+    public function billing(Request $request)
     {
-        return view('admin.billing-and-subscription');
+        return $this->subscriptionPurchase($request);
     }
 
     public function users()
@@ -165,6 +165,8 @@ class PagesController extends Controller
 
     public function settings()
     {
-        return view('admin.settings');
+        $admin = Auth::guard('admin')->user();
+
+        return view('admin.settings', compact('admin'));
     }
 }
