@@ -1,5 +1,8 @@
+@php
+    $pageTitle = 'Use Cases | Aesort';
+    $currentPage = 'use-cases';
+@endphp
 @include('include.header')
-
 <!-- Page Header Start -->
 <div class="page-header parallaxie">
     <div class="container">

@@ -1,58 +1,11 @@
+
 @php
-
-$pageTitle = $pageTitle ?? 'Privacy Policy – Aesort';
-
-$currentPage = $currentPage ?? 'privacy.policy';
-
+    $pageTitle = 'Cookie Policy | Aesort';
+    $currentPage = 'cookies.policy';
 @endphp
 
 @include('include.header')
 
-<!-- Page Header Start -->
-
-
-
-<div class="page-header parallaxie">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-md-12">
-
-                <!-- Page Header Box Start -->
-
-                <div class="page-header-box">
-
-                    <h1 class="text-anime">Cookies Policy</h1>
-
-                    <nav class="wow fadeInUp" data-wow-delay="0.25s">
-
-                        <ol class="breadcrumb">
-
-                            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-
-                            <li class="breadcrumb-separator">/</li>
-
-
-
-                            <li class="breadcrumb-item active" aria-current="page">Cookies Policy</li>
-
-                        </ol>
-
-                    </nav>
-
-                </div>
-
-                <!-- Page Header Box End -->
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
 <div class="contact-information">
 
@@ -62,7 +15,7 @@ $currentPage = $currentPage ?? 'privacy.policy';
 
 
 
-            <h2>Cookie Policy</h2>
+            <h1 class="fs-3">Cookie Policy</h1>
             <p class="mb-4">
     <strong>Effective Date:</strong> September 25, 2026<br>
     <strong>Last Updated:</strong> September 25, 2026

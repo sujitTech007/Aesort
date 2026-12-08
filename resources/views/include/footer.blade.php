@@ -32,7 +32,7 @@
 
 								<h3>Support & Email</h3>
 
-								<p>info@aesort.ca</p>
+								<p><a href="mailto:info@aesort.ca">info@aesort.ca</a></p>
 
 							</div>
 
@@ -147,17 +147,34 @@
 								<!-- Footer Social Link Start -->
 
 								<div class="footer-social-links">
-
 									<ul>
+										<li>
+											<a href="https://www.facebook.com/aesort.ca/"
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label="Aesort Facebook">
+												<i class="fa-brands fa-facebook-f"></i>
+											</a>
+										</li>
 
-										<li><a href="https://www.facebook.com/aesort.ca/"  target="_blank"><i class="fa-brands fa-facebook-f"></i></a></li>
+										<li>
+											<a href="https://www.linkedin.com/company/aesort/"
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label="Aesort LinkedIn">
+												<i class="fa-brands fa-linkedin-in"></i>
+											</a>
+										</li>
 
-										<li><a href="https://www.linkedin.com/company/aesort/" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a></li>
-
-										<li><a href="https://www.instagram.com/aesort.ca/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
-
+										<li>
+											<a href="https://www.instagram.com/aesort.ca/"
+											target="_blank"
+											rel="noopener noreferrer"
+											aria-label="Aesort Instagram">
+												<i class="fa-brands fa-instagram"></i>
+											</a>
+										</li>
 									</ul>
-
 								</div>
 
 								<!-- Footer Social Link End -->
@@ -235,7 +252,7 @@
 										
 										<li><a href="{{ route('cookies.policy') }}">Cookie Policy</a></li>
 
-										<li><a href="{{ route('terms.conditions') }}">Term & Conditions</a></li>
+										<li><a href="{{ route('terms.conditions') }}">Terms & Conditions</a></li>
 
 									
 
