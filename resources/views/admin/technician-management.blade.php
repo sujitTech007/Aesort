@@ -124,7 +124,7 @@
                                                     <tr data-technician-id="{{ $technician->id }}">
                                                         <td>{{ $index++ }}</td>
                                                         <td>{{ $technician->name }}</td>
-                                                        <td>{{ $technician->phone }}</td>
+                                                        <td>{{ $technician->country_code }} {{ $technician->phone }}</td>
                                                         <td>{{ $technician->company_name }}</td>
                                                         <td>{{ $technician->roleName() }}</td>
                                                         

@@ -1,8 +1,5 @@
 @include('include.header')
 
-
-
-
 <!-- Hero Layout 2 Section Start -->
 <div class="hero parallaxie">
     <div class="container">
@@ -48,7 +45,7 @@
                 <div class="about-image">
                     <figure class="reveal image-anime"
                         style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
-                        <img src="assets/images/about.webp" alt="" style="transform: translate(0px, 0px);">
+                        <img src="assets/images/abouts-thumb.webp" alt="" style="transform: translate(0px, 0px);">
                     </figure>
 
                 </div>
@@ -125,7 +122,7 @@
                                     <a href="{{ route('service.detail', $service->slug) }}" class="service-box-link"></a>
                                     <div class="service-image">
                                         <figure>
-                                            <img src="{{ asset('uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
+                                            <img src="{{ asset('public/uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
                                         </figure>                                       
                                     </div>
 
@@ -887,84 +884,59 @@
         </div>
 
         <div class="row">
-            <div class="col-lg-4">
+            
+
+             @foreach($blogs as $blog)
+            <div class="col-lg-4 col-md-6">
+
                 <!-- Blog Item Start -->
+
                 <div class="blog-item wow fadeInUp" data-wow-delay="0.25s">
+
                     <div class="post-featured-image">
+
                         <figure class="image-anime">
-                            <img src="assets/images/post-1.jpg" alt="">
+
+                            <img src="{{ asset('public/uploads/blog-images/' . $blog->image) }}" alt="{{ $blog->title }}">
+
                         </figure>
+
                     </div>
+
+
 
                     <div class="post-item-body">
-                        <h2><a href="{{ route('blog.detail') }}">Transforming Energy Efficiency with Machine
-                                Learning</a></h2>
+
+                        <h2><a href="{{ route('blog.detail', $blog->id ) }}">{{ $blog->title }}</a></h2>
+
                         <div class="post-meta">
+
                             <ul>
-                                <li><a href="#"><i class="fa-regular fa-calendar-days"></i> 09 Feb 2025</a></li>
-                                <li><a href="#"><i class="fa-solid fa-tag"></i> Energy Management</a></li>
+
+                                <li><a href="{{ route('blog.detail', $blog->id ) }}"><i class="fa-regular fa-calendar-days"></i> {{ $blog->created_at->format('d M Y') }}</a></li>
+
+                                <li><a href="{{ route('blog.detail', $blog->id ) }}"><i class="fa-solid fa-tag"></i>Energy Management</a></li>
+
                             </ul>
+
                         </div>
+
+
 
                         <div class="btn-readmore">
-                            <a href="{{ route('blog.detail') }}" class="btn-default">Read More</a>
+
+                            <a href="{{ route('blog.detail', $blog->id ) }}" class="btn-default">Read More</a>
+
                         </div>
+
                     </div>
+
                 </div>
+
                 <!-- Blog Item End -->
+
             </div>
-
-            <div class="col-lg-4">
-                <!-- Blog Item Start -->
-                <div class="blog-item wow fadeInUp" data-wow-delay="0.5s">
-                    <div class="post-featured-image">
-                        <figure class="image-anime">
-                            <img src="assets/images/post-2.jpg" alt="">
-                        </figure>
-                    </div>
-
-                    <div class="post-item-body">
-                        <h2> <a href="{{ route('blog.detail') }}">Why Real-Time Monitoring is a Game Changer for Businesses</a>
-                        </h2>
-                        <div class="post-meta">
-                            <ul>
-                                <li><a href="#"><i class="fa-regular fa-calendar-days"></i> 09 Feb 2025</a></li>
-                                <li><a href="#"><i class="fa-solid fa-tag"></i> Energy Management</a></li>
-                            </ul>
-                        </div>
-                        <div class="btn-readmore">
-                            <a href="{{ route('blog.detail') }}" class="btn-default">Read More</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Blog Item End -->
-            </div>
-
-            <div class="col-lg-4">
-                <!-- Blog Item Start -->
-                <div class="blog-item wow fadeInUp" data-wow-delay="0.75s">
-                    <div class="post-featured-image">
-                        <figure class="image-anime">
-                            <img src="assets/images/post-3.jpg" alt="">
-                        </figure>
-                    </div>
-
-                    <div class="post-item-body">
-                        <h2><a href="{{ route('blog.detail') }}">Sustainability Trends to Watch in 2025 → Sustainability Trends to Watch</a></h2>
-                        <div class="post-meta">
-                            <ul>
-                                <li><a href=" #"><i class="fa-regular fa-calendar-days"></i> 09 Feb 2025</a></li>
-                                <li><a href="#"><i class="fa-solid fa-tag"></i> Energy Management</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="btn-readmore">
-                            <a href="{{ route('blog.detail') }}" class="btn-default">Read More</a>
-                        </div>
-                    </div>
-                </div>
-                <!-- Blog Item End -->
-            </div>
+            @endforeach
         </div>
     </div>
 </div>

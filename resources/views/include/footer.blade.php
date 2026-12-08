@@ -92,7 +92,7 @@
 
 								<h3>Our Location</h3>
 
-								<p>55 Village Centre Place, Suite 200, Mississauga, ON L4Z1V9</p>
+								<p>55 Village Centre Place, Suite 200, Mississauga, ON L4Z 1V9, Canada</p>
 								<!--<p>Suite 301, 231 Oak Park Blvd, Oakville, ON L6H 7S8</p>-->
 
 							</div>
@@ -379,7 +379,7 @@ window.addEventListener("load", executeCodes);
 
 	<!-- MagicCursor js file -->
 
-	<script src="{{ asset('assets/js/gsap.min.js') }}"></script>
+	{{-- <script src="{{ asset('assets/js/gsap.min.js') }}"></script> --}}
 
 	<script src="{{ asset('assets/js/magiccursor.js') }}"></script>
 
@@ -387,7 +387,7 @@ window.addEventListener("load", executeCodes);
 
 	<script src="{{ asset('assets/js/splitType.js') }}"></script>
 
-	<script src="{{ asset('assets/js/ScrollTrigger.min.js') }}"></script>
+	    {{-- <script src="{{ asset('assets/js/ScrollTrigger.min.js') }}"></script> --}}
 
 	<!-- YTPlayer js file -->
 

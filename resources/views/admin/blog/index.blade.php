@@ -92,29 +92,48 @@
                                         @endphp
 
                                         <tbody>
-                                            @foreach($blogs as $blog)
-                                            <tr class="odd">
-                                                <td class="dtr-control sorting_1" tabindex="0">{{ $i++ }}</td>
-                                                <td>
-                                                  <img src="{{ asset('uploads/blog-images/' . $blog->image) }}" alt="" style="width: 100px; height: 70px; object-fit: cover; border-radius: 5px;">  
-                                                </td>
-                                                <td>{{ @$blog->title }}</td>
-													{{-- <td>{{ Str::limit(@$blog->description, 50) }}</td> --}}
-                                                <td>
-                                                    <a href="{{ route('admin.blog.edit', @$blog->id) }}" class="btn btn-sm btn-warning">Edit</a>
-                                                    <form action="{{ route('admin.blog.destroy', @$blog->id) }}" method="POST" style="display:inline;">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button class="btn btn-sm btn-danger" onclick="return confirm('Delete this blog?')">Delete</button>
-                                                    </form>
-                                                </td>
-                                            </tr>
-                                            @endforeach
-                                            <tr>
-                                                <td colspan="7" class="hiddenRow">
+                                           
+                                            @forelse($blogs as $blog)
+                                                <tr class="odd">
+                                                    <td class="dtr-control sorting_1" tabindex="0">
+                                                        {{ $i++ }}
+                                                    </td>
 
-                                                </td>
-                                            </tr>
+                                                    <td>
+                                                        <img src="{{ asset('uploads/blog-images/' . $blog->image) }}"
+                                                            alt=""
+                                                            style="width: 100px; height: 70px; object-fit: cover; border-radius: 5px;">
+                                                    </td>
+
+                                                    <td>{{ @$blog->title }}</td>
+
+                                                    <td>
+                                                        <a href="{{ route('admin.blog.edit', @$blog->id) }}"
+                                                        class="btn btn-sm btn-warning">Edit</a>
+
+                                                        <form action="{{ route('admin.blog.destroy', @$blog->id) }}"
+                                                            method="POST"
+                                                            style="display:inline;">
+                                                            @csrf
+                                                            @method('DELETE')
+
+                                                            <button class="btn btn-sm btn-danger"
+                                                                    onclick="return confirm('Delete this blog?')">
+                                                                Delete
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="7" class="text-center">
+                                                        <p class="p-3 text-center fw-bold fs-5 mb-0">
+                                                            No Blogs Found
+                                                        </p>
+                                                    </td>
+                                                </tr>
+                                            @endforelse
+
 
                                         </tbody>
                                     </table>

@@ -61,7 +61,8 @@
 
     <!-- Animated css -->
 
-    <link href="{{ asset('assets/css/animate.css') }}" rel="stylesheet">
+    {{-- <link href="{{ asset('assets/css/animate.css') }}" rel="stylesheet"> --}}
+
 
     <!-- Magnific css -->
 
@@ -245,35 +246,35 @@
 
 
 
-                                                    <li class="nav-item dropdown">
-        <a class="nav-link dropdown-toggle 
-            {{ in_array(($currentPage ?? ''), ['trust-and-methodology', 'blog']) ? 'active' : '' }}"
-            href="#" 
-            role="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false">
-            Resource
-        </a>
+                                                                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle 
+                                                {{ in_array(($currentPage ?? ''), ['trust-and-methodology', 'blog']) ? 'active' : '' }}"
+                                                href="#" 
+                                                role="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false">
+                                                Resource
+                                            </a>
 
-        <ul class="dropdown-menu">
-            <li>
-                <a class="dropdown-item {{ ($currentPage ?? '') == 'trust-and-methodology' ? 'active' : '' }}"
-                    href="{{ route('trust.and.methodology') }}">
-                    Trust &amp; Methodology
-                </a>
-            </li>
+                                            <ul class="dropdown-menu">
+                                                <li>
+                                                    <a class="dropdown-item {{ ($currentPage ?? '') == 'trust-and-methodology' ? 'active' : '' }}"
+                                                        href="{{ route('trust.and.methodology') }}">
+                                                        Trust &amp; Methodology
+                                                    </a>
+                                                </li>
 
-            <li>
-                <a class="dropdown-item {{ ($currentPage ?? '') == 'blog' ? 'active' : '' }}"
-                    href="{{ route('blog') }}">
-                    Blog
-                </a>
-                 
-            </li>
+                                                <li>
+                                                    <a class="dropdown-item {{ ($currentPage ?? '') == 'blog' ? 'active' : '' }}"
+                                                        href="{{ route('blog') }}">
+                                                        Blog
+                                                    </a>
+                                                    
+                                                </li>
 
-           
-        </ul>
-    </li>
+                                            
+                                            </ul>
+                                        </li>
 
 
 
@@ -289,11 +290,20 @@
 
                             </li>
 
+
+                              <li class="nav-item d-block d-md-none">
+
+                                <a class="nav-link {{ ($currentPage ?? '') == 'request-demo' ? 'active' : '' }}"
+
+                                    href="{{ route('request.demo') }}">Request a Demo</a>
+
+                            </li>
+
                           
 
                         </ul>
 
-                        <div class="header_login">
+                        <div class="header_login d-none d-md-block">
                             <ul class="p-0 d-flex header-btn-group">
                                  @if(auth()->check())
 
@@ -331,11 +341,34 @@
 
 
 
+                    
+
+
+                    <div class="d-flex gap-2">
+                        <div class="navbar-toggle"></div>
                     <!-- Main Menu End -->
+                    <div class="header_login d-block d-md-none">
+                            <ul class="p-0 d-flex header-btn-group m-0">
+                                 @if(auth()->check())
 
+                                <li class="nav-item highlighted-menu">
 
+                                    <a href="{{ route('client.dashboard') }}">Dashboard</a>
 
-                    <div class="navbar-toggle"></div>
+                                </li>
+
+                                @else
+                                <li class="nav-item highlighted-menu">
+
+                                    <!-- <a class="nav-link" href="{{ route('signup') }}">SignUp</a> -->
+                                    <a href="{{ route('login') }}"><i class="fa-solid fa-user"></i> LogIn</a>
+
+                                </li>                                
+
+                                @endif
+                            </ul>
+                        </div>
+                    </div>
 
                 </div>
 

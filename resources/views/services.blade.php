@@ -39,7 +39,7 @@
 
                         <div class="service-image">
                             <figure>
-                                <img src="{{ asset('uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
+                                <img src="{{ asset('public/uploads/service-images/' . $service->banner_image) }}" alt="{{ $service->title }}">
                             </figure>
 
                             <!-- <div class="service-icon">

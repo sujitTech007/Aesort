@@ -295,7 +295,7 @@
             <div class="col-lg-6">
 
                 <div class="rounded-4 overflow-hidden">
-                    <img src="{{ asset('assets/images/whyus-3.jpg') }}" class="img-fluid w-100"
+                    <img src="{{ asset('assets/images/data-action.webp') }}" class="img-fluid w-100"
                         alt="AESORT energy performance dashboard">
                 </div>
 

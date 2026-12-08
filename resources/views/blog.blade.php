@@ -75,7 +75,7 @@ $currentPage = $currentPage ?? 'blog';
 
                         <figure class="image-anime">
 
-                            <img src="{{ asset('uploads/blog-images/' . $blog->image) }}" alt="{{ $blog->title }}">
+                            <img src="{{ asset('public/uploads/blog-images/' . $blog->image) }}" alt="{{ $blog->title }}">
 
                         </figure>
 

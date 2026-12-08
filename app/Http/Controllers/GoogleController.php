@@ -36,6 +36,7 @@ class GoogleController extends Controller
             }
 
             Auth::login($user);
+            request()->session()->put('otp_verified', true);
 
             return redirect()->route('client.dashboard')->with('success', 'Login successfully');
 

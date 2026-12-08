@@ -31,15 +31,19 @@ class PagesController extends Controller
 
 
 
-   public function home()
+ public function home()
 {
     $services = Service::get();
+    $blogs = Blog::where('status', 1)
+                 ->orderBy('created_at', 'desc')
+                 ->get();
 
     return $this->view('index', [
         'currentPage' => 'home',
-        'services' => $services
+        'services' => $services,
+        'blogs' => $blogs
     ]);
-}
+}   
 
 
 
@@ -119,12 +123,17 @@ class PagesController extends Controller
 
 
 
-    public function blog()
+   public function blog()
+{
+    $blogs = Blog::where('status', 1)
+        ->orderBy('created_at', 'desc')
+        ->get();
 
-    {
-        $blogs = Blog::where('status', 1)->orderBy('created_at', 'desc')->get();
-        return $this->view('blog', ['currentPage' => 'blog', 'blogs' => $blogs]);
-    }
+    return $this->view('blog', [
+        'currentPage' => 'blog',
+        'blogs' => $blogs
+    ]);
+}
 
 
 

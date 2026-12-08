@@ -27,9 +27,7 @@ $currentPage = $currentPage ?? 'contact';
 
                     <div class="contact-info-content">
                         <span>Our Address</span>
-                        <p>
-                            55 Village Centre Place, Suite 200,<br>
-                            Mississauga, ON L4Z1V9
+                        <p>55 Village Centre Place, Suite 200, Mississauga,<br>ON L4Z 1V9, Canada
                         </p>
                     </div>
                 </div>

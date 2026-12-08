@@ -32,23 +32,17 @@
 <!-- About Section Start -->
 <div class="about-us">
     <div class="container">
+       
+
         <div class="row align-items-center">
-            <div class="col-lg-6">
+            <div class="col-lg-5">
                 <!-- About us Image Start -->
                 <div class="about-image">
-                    <div class="about-img-1">
-                        <figure class="reveal image-anime"
-                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
-                            <img src="assets/images/about-1.jpg" alt="" style="transform: translate(0px, 0px);">
-                        </figure>
-                    </div>
+                    <figure class="reveal image-anime"
+                        style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
+                        <img src="assets/images/abouts-thumb.webp" alt="" style="transform: translate(0px, 0px);">
+                    </figure>
 
-                    <div class="about-img-2">
-                        <figure class="reveal image-anime"
-                            style="transform: translate(0px, 0px); opacity: 1; visibility: inherit;">
-                            <img src="assets/images/img-02.jpg" alt="" style="transform: translate(0px, 0px);">
-                        </figure>
-                    </div>
                 </div>
                 <!-- About us Image End -->
             </div>

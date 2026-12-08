@@ -223,7 +223,7 @@
 
                                                 <td>{{ $client->name }}</td>
 
-                                                <td>{{ $client->phone }}</td>
+                                                <td>{{ $client->country_code }} {{ $client->phone }}</td>
 
                                                 <td>{{ $client->company_name }}</td>
 

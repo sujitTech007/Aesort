@@ -30,7 +30,6 @@ use App\Http\Controllers\Admin\AdminSiteController;
 use App\Http\Controllers\Admin\RolloutController;
 use App\Http\Controllers\Client\ClientController;
 use App\Http\Controllers\Client\ClientSiteController;
-use App\Http\Controllers\Client\CustomerPortalController;
 
 
 Route::get('/', [PagesController::class, 'home'])->name('home');
@@ -91,78 +90,159 @@ Route::get('auth/google/callback', [GoogleController::class, 'callback']);
 
 // Admin routes
 Route::prefix('admin')->name('admin.')->group(function () {
-	Route::get('/login', [AdminAuthController::class, 'showLoginForm'])->name('login');
-	Route::get('/', [AdminAuthController::class, 'entry'])->name('entry');
-	Route::post('/login', [AdminAuthController::class, 'login'])->name('login.perform');
-	Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout.perform');
-	Route::put('/update-profile', [AdminAuthController::class, 'updateProfile'])->name('updateProfile');
-    Route::put('/update-password', [AdminAuthController::class, 'updatePassword'])->name('updatePassword');
-	// Protected admin routes
 
-	Route::middleware('auth:admin')->group(function () {
-		Route::get('/dashboard', [AdminAuthController::class, 'dashboard'])->name('dashboard');
-      
+    // Admin Login (Public Routes)
+    Route::get('/login', [AdminAuthController::class, 'showLoginForm'])
+        ->name('login');
 
-		// Admin pages
-		// Keep legacy admin page route (optional)
-		Route::get('/clients', [AdminPagesController::class, 'clients'])->name('clients');
+    Route::post('/login', [AdminAuthController::class, 'login'])
+        ->name('login.perform');
 
-		// Resourceful routes for client management (Controller CRUD)
-		// Resource names will be prefixed with the group's name('admin.')
-		Route::resource('clients', AdminClientController::class);
-		Route::resource('services', AdminServiceController::class);
-		Route::resource('technicians', AdminTechnicianController::class);
-		Route::resource('sites', AdminSiteController::class);
-		Route::get('/get-sites/{user}', [AdminDeviceController::class, 'getSitesByUser'])->name('getSitesByUser');
-		Route::resource('devices', AdminDeviceController::class);
-		Route::post('/subscription_plans/{subscriptionPlan}/approve-pricing', [SubscriptionPlanController::class, 'approvePricing'])->middleware('admin.permission:admin.pricing.manage')->name('subscription_plans.approve-pricing');
-		Route::resource('subscription_plans', SubscriptionPlanController::class)->middleware('admin.permission:admin.pricing.manage');
-		Route::resource('blog', AdminBlogController::class);
+    // Protected Admin Routes
+    Route::middleware('auth:admin')->group(function () {
 
-		// Route::resource('services', AdminServiceController::class);
-		// Route::get('/technicians', [AdminPagesController::class, 'technicians'])->name('technicians');
-		// Route::get('/sites', [AdminPagesController::class, 'sites'])->name('sites');
-		// Route::get('/devices', [AdminPagesController::class, 'devices'])->name('devices');
-		Route::get('/subscription/index', [AdminPagesController::class, 'subscriptionPurchase'])->name('subscription.index');
-		Route::get('/reports', [AdminPagesController::class, 'reports'])->name('reports');
-		Route::get('/reports/customer-portfolio.csv', [AdminPagesController::class, 'customerPortfolioExport'])->middleware('admin.permission:admin.reports.export')->name('reports.customer-portfolio');
-		Route::get('/energy-savings', [AdminPagesController::class, 'energySavingsEvidence'])->name('energy.savings');
-		Route::get('/rollout', [RolloutController::class, 'index'])->middleware('admin.permission:admin.rollout.view')->name('rollout.index');
-		Route::post('/rollout/baselines', [RolloutController::class, 'storeBaseline'])->middleware('admin.permission:admin.energy.baselines.manage')->name('rollout.baselines.store');
-		Route::post('/rollout/baselines/{id}/review', [RolloutController::class, 'reviewBaseline'])->middleware('admin.permission:admin.energy.baselines.manage')->whereNumber('id')->name('rollout.baselines.review');
-		Route::post('/rollout/savings', [RolloutController::class, 'storeSavingsMeasure'])->middleware('admin.permission:admin.energy.baselines.manage')->name('rollout.savings.store');
-		Route::post('/rollout/savings/{id}/stage', [RolloutController::class, 'updateSavingsStage'])->middleware('admin.permission:admin.energy.savings.verify')->whereNumber('id')->name('rollout.savings.stage');
-		Route::post('/rollout/onboarding', [RolloutController::class, 'storeOnboarding'])->middleware('admin.permission:admin.onboarding.manage')->name('rollout.onboarding.store');
-		Route::post('/rollout/onboarding/{id}', [RolloutController::class, 'updateOnboarding'])->middleware('admin.permission:admin.onboarding.manage')->whereNumber('id')->name('rollout.onboarding.update');
-		Route::post('/rollout/recommendations', [RolloutController::class, 'storeRecommendation'])->middleware('admin.permission:admin.recommendations.manage')->name('rollout.recommendations.store');
-		Route::post('/rollout/recommendations/{id}', [RolloutController::class, 'updateRecommendation'])->middleware('admin.permission:admin.recommendations.manage')->whereNumber('id')->name('rollout.recommendations.update');
-		Route::post('/rollout/benchmarks', [RolloutController::class, 'storeBenchmark'])->middleware('admin.permission:admin.benchmarks.manage')->name('rollout.benchmarks.store');
-		Route::post('/rollout/benchmarks/{id}/approve', [RolloutController::class, 'approveBenchmark'])->middleware('admin.permission:admin.benchmarks.manage')->whereNumber('id')->name('rollout.benchmarks.approve');
-		Route::post('/rollout/incidents', [RolloutController::class, 'storeIncident'])->middleware('admin.permission:admin.incidents.manage')->name('rollout.incidents.store');
-		Route::post('/rollout/incidents/{id}', [RolloutController::class, 'updateIncident'])->middleware('admin.permission:admin.incidents.manage')->whereNumber('id')->name('rollout.incidents.update');
-		Route::post('/rollout/integrations', [RolloutController::class, 'recordIntegrationCheck'])->middleware('admin.permission:admin.integrations.manage')->name('rollout.integrations.store');
-		Route::post('/rollout/roles', [RolloutController::class, 'assignRole'])->middleware('admin.permission:admin.roles.manage')->name('rollout.roles.assign');
-		Route::get('/notifications', [AdminPagesController::class, 'notifications'])->name('notifications');
-		Route::get('/billing', [AdminPagesController::class, 'billing'])->name('billing');
-		Route::get('/users', [AdminPagesController::class, 'users'])->name('users');
-		Route::get('/settings', [AdminPagesController::class, 'settings'])->name('settings');
-		Route::get('/profile', [AdminPagesController::class, 'profile'])->name('profile');
-		Route::post('/profile', [AdminPagesController::class, 'updateProfile'])->name('profile.update');
-		Route::get('/change-password', [AdminPagesController::class, 'changePasswordForm'])->name('password.change.form');
-		Route::post('/change-password', [AdminPagesController::class, 'changePassword'])->name('password.change');
+        // Dashboard
+        Route::get('/', [AdminAuthController::class, 'dashboard'])
+            ->name('dashboard');
 
-	});
+        // Logout
+        Route::post('/logout', [AdminAuthController::class, 'logout'])
+            ->name('logout.perform');
+
+        // Profile and Password
+        Route::put('/update-profile', [AdminAuthController::class, 'updateProfile'])
+            ->name('updateProfile');
+
+        Route::put('/update-password', [AdminAuthController::class, 'updatePassword'])
+            ->name('updatePassword');
+
+        // Admin Pages
+        Route::get('/clients', [AdminPagesController::class, 'clients'])
+            ->name('clients');
+
+        // Resource Routes
+        Route::resource('clients', AdminClientController::class);
+        Route::resource('services', AdminServiceController::class);
+        Route::resource('technicians', AdminTechnicianController::class);
+        Route::resource('sites', AdminSiteController::class);
+
+        // Devices
+        Route::get('/get-sites/{user}', [AdminDeviceController::class, 'getSitesByUser'])
+            ->name('getSitesByUser');
+
+        Route::resource('devices', AdminDeviceController::class);
+
+        // Subscription Plans
+        Route::post('/subscription_plans/{subscriptionPlan}/approve-pricing', [SubscriptionPlanController::class, 'approvePricing'])
+            ->middleware('admin.permission:admin.pricing.manage')
+            ->name('subscription_plans.approve-pricing');
+
+        Route::resource('subscription_plans', SubscriptionPlanController::class)
+            ->middleware('admin.permission:admin.pricing.manage');
+
+        // Blog
+        Route::resource('blog', AdminBlogController::class);
+
+        // Subscription
+        Route::get('/subscription/index', [AdminPagesController::class, 'subscriptionPurchase'])
+            ->name('subscription.index');
+
+        // Reports
+        Route::get('/reports', [AdminPagesController::class, 'reports'])
+            ->name('reports');
+
+        Route::get('/reports/customer-portfolio.csv', [AdminPagesController::class, 'customerPortfolioExport'])
+            ->middleware('admin.permission:admin.reports.export')
+            ->name('reports.customer-portfolio');
+
+        // Energy Savings
+        Route::get('/energy-savings', [AdminPagesController::class, 'energySavingsEvidence'])
+            ->name('energy.savings');
+
+        // Rollout
+        Route::get('/rollout', [RolloutController::class, 'index'])
+            ->middleware('admin.permission:admin.rollout.view')
+            ->name('rollout.index');
+
+        Route::post('/rollout/baselines', [RolloutController::class, 'storeBaseline'])
+            ->middleware('admin.permission:admin.energy.baselines.manage')
+            ->name('rollout.baselines.store');
+
+        Route::post('/rollout/baselines/{id}/review', [RolloutController::class, 'reviewBaseline'])
+            ->middleware('admin.permission:admin.energy.baselines.manage')
+            ->whereNumber('id')
+            ->name('rollout.baselines.review');
+
+        Route::post('/rollout/savings', [RolloutController::class, 'storeSavingsMeasure'])
+            ->middleware('admin.permission:admin.energy.baselines.manage')
+            ->name('rollout.savings.store');
+
+        Route::post('/rollout/savings/{id}/stage', [RolloutController::class, 'updateSavingsStage'])
+            ->middleware('admin.permission:admin.energy.savings.verify')
+            ->whereNumber('id')
+            ->name('rollout.savings.stage');
+
+        Route::post('/rollout/onboarding', [RolloutController::class, 'storeOnboarding'])
+            ->middleware('admin.permission:admin.onboarding.manage')
+            ->name('rollout.onboarding.store');
+
+        Route::post('/rollout/onboarding/{id}', [RolloutController::class, 'updateOnboarding'])
+            ->middleware('admin.permission:admin.onboarding.manage')
+            ->name('rollout.onboarding.update');
+
+        Route::post('/rollout/recommendations', [RolloutController::class, 'storeRecommendation'])
+            ->middleware('admin.permission:admin.recommendations.manage')
+            ->name('rollout.recommendations.store');
+
+        Route::post('/rollout/recommendations/{id}', [RolloutController::class, 'updateRecommendation'])
+            ->middleware('admin.permission:admin.recommendations.manage')
+            ->name('rollout.recommendations.update');
+
+        Route::post('/rollout/benchmarks', [RolloutController::class, 'storeBenchmark'])
+            ->middleware('admin.permission:admin.benchmarks.manage')
+            ->name('rollout.benchmarks.store');
+
+        Route::post('/rollout/benchmarks/{id}/approve', [RolloutController::class, 'approveBenchmark'])
+            ->middleware('admin.permission:admin.benchmarks.manage')
+            ->name('rollout.benchmarks.approve');
+
+        Route::post('/rollout/incidents', [RolloutController::class, 'storeIncident'])
+            ->middleware('admin.permission:admin.incidents.manage')
+            ->name('rollout.incidents.store');
+
+        Route::post('/rollout/incidents/{id}', [RolloutController::class, 'updateIncident'])
+            ->middleware('admin.permission:admin.incidents.manage')
+            ->name('rollout.incidents.update');
+
+        Route::post('/rollout/integrations', [RolloutController::class, 'recordIntegrationCheck'])
+            ->middleware('admin.permission:admin.integrations.manage')
+            ->name('rollout.integrations.store');
+
+        Route::post('/rollout/roles', [RolloutController::class, 'assignRole'])
+            ->middleware('admin.permission:admin.roles.manage')
+            ->name('rollout.roles.assign');
+
+        // Other Admin Pages
+        Route::get('/notifications', [AdminPagesController::class, 'notifications'])->name('notifications');
+        Route::get('/billing', [AdminPagesController::class, 'billing'])->name('billing');
+        Route::get('/users', [AdminPagesController::class, 'users'])->name('users');
+        Route::get('/settings', [AdminPagesController::class, 'settings'])->name('settings');
+        Route::get('/profile', [AdminPagesController::class, 'profile'])->name('profile');
+
+        Route::post('/profile', [AdminPagesController::class, 'updateProfile'])->name('profile.update');
+
+        Route::get('/change-password', [AdminPagesController::class, 'changePasswordForm'])
+            ->name('password.change.form');
+
+        Route::post('/change-password', [AdminPagesController::class, 'changePassword'])
+            ->name('password.change');
+    });
+
 });
 
 // Client dashboard (protected)
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'otp.verified'])->group(function () {
 	Route::get('/dashboard', [ClientController::class, 'dashboard'])->name('client.dashboard');
-	Route::get('/portfolio-analytics', [CustomerPortalController::class, 'analytics'])->name('client.analytics');
-	Route::get('/value-reports', [CustomerPortalController::class, 'reports'])->name('client.value-reports');
-	Route::post('/value-reports', [CustomerPortalController::class, 'generateReport'])->name('client.value-reports.generate');
-	Route::get('/value-reports/{id}/download', [CustomerPortalController::class, 'downloadReport'])->whereNumber('id')->name('client.value-reports.download');
-	Route::post('/recommendations/{id}/acknowledge', [CustomerPortalController::class, 'acknowledgeRecommendation'])->whereNumber('id')->name('client.recommendations.acknowledge');
-	Route::post('/incidents/{id}/acknowledge', [CustomerPortalController::class, 'acknowledgeIncident'])->whereNumber('id')->name('client.incidents.acknowledge');
 	Route::get('/profile', [ClientController::class, 'profile'])->name('client.profile');
 	Route::post('/profile', [ClientController::class, 'updateProfile'])->name('client.profile.update');
 	Route::get('/change-password', [ClientController::class, 'changePasswordForm'])->name('client.password.change.form');
