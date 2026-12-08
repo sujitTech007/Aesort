@@ -1,56 +1,13 @@
 @php
-
-$pageTitle = $pageTitle ?? 'Terms and Conditions – Aesort';
-
-$currentPage = $currentPage ?? 'terms.conditions';
-
+    $pageTitle = 'Terms & Conditions | Aesort';
+    $currentPage = 'terms.conditions';
 @endphp
 
 @include('include.header')
 
 <!-- Page Header Start -->
 
-<div class="page-header parallaxie">
 
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-md-12">
-
-                <!-- Page Header Box Start -->
-
-                <div class="page-header-box">
-
-                    <h1 class="text-anime">Terms and Conditions</h1>
-
-                    <nav class="wow fadeInUp" data-wow-delay="0.25s">
-
-                        <ol class="breadcrumb">
-
-                            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-
-                            <li class="breadcrumb-separator">/</li>
-
-
-
-                            <li class="breadcrumb-item active" aria-current="page">Terms and Conditions</li>
-
-                        </ol>
-
-                    </nav>
-
-                </div>
-
-                <!-- Page Header Box End -->
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
 
 
 
@@ -60,13 +17,7 @@ $currentPage = $currentPage ?? 'terms.conditions';
 
         <div class="row">
 
-
-
-
-
-
-
-            <h2>Terms and Conditions</h2>
+            <h1 class="fs-3">Terms and Conditions</h1>
             <p class="mb-4">
                 <strong>Effective Date:</strong> September 25, 2026<br>
                 <strong>Last Updated:</strong> September 25, 2026

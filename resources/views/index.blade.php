@@ -1,3 +1,7 @@
+@php
+    $pageTitle = 'Aesort | Smart Energy Solutions';
+    $currentPage = 'home';
+@endphp
 @include('include.header')
 
 <!-- Hero Layout 2 Section Start -->

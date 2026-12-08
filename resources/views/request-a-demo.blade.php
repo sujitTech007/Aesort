@@ -1,5 +1,9 @@
-
+@php
+    $pageTitle = 'Request a Demo | Aesort';
+    $currentPage = 'request-a-demo';
+@endphp
 @include('include.header')
+
  <div class="container py-3">
     <div class="row justify-content-center">
         

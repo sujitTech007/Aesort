@@ -1,3 +1,7 @@
+@php
+    $pageTitle = 'Trust & Methodology | Aesort';
+    $currentPage = 'trust-and-methodology';
+@endphp
 @include('include.header')
 
 
