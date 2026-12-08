@@ -13,17 +13,26 @@
 
         <div class="mb-3">
             <label>Image</label>
-            <input type="file" name="image" class="form-control" required>
+            <input type="file" name="image" class="form-control" accept="image/*" required>
+            @error('image')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Title</label>
             <input type="text" name="title" class="form-control" value="{{ old('title') }}" required>
+            @error('title')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
             <label>Description</label>
             <input type="text" name="description" class="form-control" value="{{ old('description') }}" required>
+            @error('description')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <div class="mb-3">
@@ -34,9 +43,12 @@
         <div class="mb-3">
             <label>Status</label>
             <select name="status" class="form-control" required>
-                <option value="1">Active</option>
-                <option value="0">Inactive</option>
+                <option value="1" {{ old('status', '1') == '1' ? 'selected' : '' }}>Active</option>
+                <option value="0" {{ old('status') == '0' ? 'selected' : '' }}>Inactive</option>
             </select>
+            @error('status')
+                <div class="text-danger">{{ $message }}</div>
+            @enderror
         </div>
 
         <button type="submit" class="btn btn-primary">Create</button>
@@ -49,18 +61,23 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     let editorInstance;
+    const form = document.querySelector('#blogForm');
+    const contentTextarea = document.querySelector('#contentEditor');
 
-    ClassicEditor
-        .create(document.querySelector('#contentEditor'))
-        .then(editor => {
-            editorInstance = editor;
-        })
-        .catch(error => console.error(error));
+    if (typeof ClassicEditor !== 'undefined') {
+        ClassicEditor
+            .create(contentTextarea)
+            .then(editor => {
+                editorInstance = editor;
+            })
+            .catch(error => console.error(error));
+    }
 
     // Sync CKEditor data before form submit
-    document.querySelector('#blogForm').addEventListener('submit', function(e){
-        const contentTextarea = document.querySelector('#contentEditor');
-        contentTextarea.value = editorInstance.getData(); // set textarea value from editor
+    form.addEventListener('submit', function(){
+        if (editorInstance) {
+            contentTextarea.value = editorInstance.getData();
+        }
     });
 });
 </script>

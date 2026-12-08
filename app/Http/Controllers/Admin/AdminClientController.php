@@ -135,10 +135,13 @@ public function index(Request $request)
         $validator = Validator::make($data, [
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $client->id,
-            'phone' => 'nullable|string|unique:users,phone,' . $client->id,
+            'phone' => 'required|string|regex:/^[1-9][0-9]{9,11}$/|unique:users,phone,' . $client->id,
             'company_name' => 'nullable|string|max:255',
             'status' => 'nullable|in:0,1',
             'password' => 'nullable|string|min:6',
+        ], [
+            'phone.required' => 'Phone is required.',
+            'phone.regex' => 'Enter a valid 10 to 12 digit phone number.',
         ]);
 
         if ($validator->fails()) {

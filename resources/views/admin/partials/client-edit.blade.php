@@ -15,7 +15,7 @@
         </div>
         <div class="col-md-6 mt-2">
             <label for="phone-{{ $client->id }}" class="form-label">Phone</label>
-            <input type="text" name="phone" class="form-control" id="phone-{{ $client->id }}" value="{{ old('phone', $client->phone) }}">
+            <input type="tel" name="phone" class="form-control" id="phone-{{ $client->id }}" value="{{ old('phone', $client->phone) }}" minlength="10" maxlength="12" pattern="[1-9][0-9]{9,11}" inputmode="numeric" title="Enter a valid 10 to 12 digit phone number." required>
             <div class="invalid-feedback d-block phone-error"></div>
         </div>
         <div class="col-md-6 mt-2">
@@ -40,6 +40,6 @@
 
     <div class="modal-footer mt-4 border-0 d-flex align-items-center justify-content-center">
         <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
-        <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Save changes</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
     </div>
 </form>
